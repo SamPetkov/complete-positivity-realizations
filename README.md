@@ -4,6 +4,20 @@ A stationary observer records one of six labels from a ten-state continuous-time
 
 The example in Theorem 3.3 rules out every finite detailed-balance chain with instantaneous deterministic labels on the same clock. Theorem 3.5 gives a way to distinguish the example using seven observation times. A bounded score on seven-letter words has a provably larger mean for this law than for any such equilibrium law.
 
+<!-- mathematical-illustration -->
+## What disappears when five states share one label?
+
+Watch a system twice, a short time apart. If you see state 0 followed by state 1 more often than the reverse pair, you have a clue to which way the film runs. Now display the same letter A for states 0 through 4. Both orders read AA. In the paper’s ten-state example, the symmetry goes much further. Every sequence of visible labels has the same probability as its time reversal when the observation times are reversed too.
+
+Could a different hidden model explain this symmetry by balancing every microscopic flow with its reverse? Even though the example passes every matrix test based on factoring mirrored observations into nonnegative vectors, the paper rules out **every finite equilibrium model** with instantaneous deterministic labels on the same clock. A statistic using seven observation times proves the separation, with a margin too small for practical detection.
+
+![Two grids compare ordered pairs at changing time lags. Merging five states into A removes all visible differences between a pair and its reverse.](docs/intuition/motion.gif)
+
+Circle areas give the numerically computed probabilities of ordered pairs with distinct entries, and each gap is the largest difference between a pair and its reverse at that lag.
+
+[Reproduce the animation](docs/intuition/make_motion.py)
+<!-- /mathematical-illustration -->
+
 ## Run the certificate
 
 Use Python 3.10 or later with the standard library. Run from the repository root.
