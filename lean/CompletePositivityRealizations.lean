@@ -1,0 +1,11 @@
+import CompletePositivityRealizations.Basic
+import CompletePositivityRealizations.LowRankRealization
+import CompletePositivityRealizations.BinaryCompression
+import CompletePositivityRealizations.CounterexampleModel
+import CompletePositivityRealizations.SeparationGeometry
+import CompletePositivityRealizations.SeparationCertificate
+import CompletePositivityRealizations.AffinityAndContraction
+import CompletePositivityRealizations.HornAndBenchmarks
+import CompletePositivityRealizations.BinaryRank32
+
+/-! See SCOPE.md for the mathematical statements and CheckAxioms.lean for the axiom audit. -/

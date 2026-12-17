@@ -1,5 +1,7 @@
 # A reversible observation law that rules out equilibrium
 
+[Lean proofs](lean/) · [Scope and assumptions](lean/SCOPE.md) · [Axiom checks for 66 declarations](lean/VERIFICATION.md) · [Replay instructions](lean/REPLAY.md)
+
 A stationary observer records one of six labels from a ten-state continuous-time Markov chain. The observed paths have the same law read forwards or backwards. Even the joint probability matrix of matched past and future observations always factors into a sum of outer products of nonnegative vectors. Could some hidden chain in detailed balance produce the same observations?
 
 The example in Theorem 3.3 rules out every finite detailed-balance chain with instantaneous deterministic labels on the same clock. Theorem 3.5 gives a way to distinguish the example using seven observation times. A bounded score on seven-letter words has a provably larger mean for this law than for any such equilibrium law.
@@ -35,7 +37,7 @@ The [checker](paper/anc/check_certificate.py) prints 68 checks and ends with `AL
 | Score normalization | Every one of the $6^7 = 279{,}936$ possible words receives a score in $[0,1]$. |
 | Separation and dissipation | The margin $\eta$ is approximately $1.2398\times 10^{-26}$. The resulting entropy-production floor $8\eta^2/T$ is approximately $6.1475\times10^{-49}$ in the paper's units. |
 
-The separation is mathematically positive and extremely small. The entropy-production bound assumes a finite, irreducible, stationary reciprocal chain giving exactly the same law with the same observation rule and clock. The checker verifies the numerical ingredients. The proof that the inequality applies across hidden dimensions and all admissible dynamics is in the paper. No Lean formalization is included.
+The separation is mathematically positive and extremely small. The entropy-production bound assumes a finite, irreducible, stationary reciprocal chain giving exactly the same law with the same observation rule and clock. The checker verifies the numerical ingredients. The proof that the inequality applies across hidden dimensions and all admissible dynamics is in the paper.
 
 ## Source and attribution
 
