@@ -1,5 +1,7 @@
 # A reversible observation law that rules out equilibrium
 
+[Hexagon 2611.00658v1](https://hexagonmath.org/2611.00658v1) · [Single-column PDF](reading-edition/main.pdf) · [LaTeX source](reading-edition/main.tex)
+
 [Lean proofs](lean/) · [Scope and assumptions](lean/SCOPE.md) · [Axiom checks for 66 declarations](lean/VERIFICATION.md) · [Replay instructions](lean/REPLAY.md)
 
 A stationary observer records one of six labels from a ten-state continuous-time Markov chain. The observed paths have the same law read forwards or backwards. Even the joint probability matrix of matched past and future observations always factors into a sum of outer products of nonnegative vectors. Could some hidden chain in detailed balance produce the same observations?
@@ -41,6 +43,6 @@ The separation is mathematically positive and extremely small. The entropy-produ
 
 ## Source and attribution
 
-Samuil Petkov, Department of Physics, École normale supérieure, Université PSL. [*Complete positivity and equilibrium realizations of reversible observations*](https://hexagonmath.org/abs/2611.00658v1), Hexagon 2611.00658v1, November 2026. [PDF](https://hexagonmath.org/pdf/2611.00658v1) · [Deposited source](https://hexagonmath.org/src/2611.00658v1) · [ORCID](https://orcid.org/0009-0009-9889-253X)
+Samuil Petkov, Department of Physics, École normale supérieure, Université PSL. [*Complete positivity and equilibrium realizations of reversible observations*](https://hexagonmath.org/2611.00658v1), Hexagon 2611.00658v1, November 2026. [PDF](https://hexagonmath.org/pdf/2611.00658v1) · [Deposited source](https://hexagonmath.org/src/2611.00658v1) · [ORCID](https://orcid.org/0009-0009-9889-253X)
 
 The files under [paper/](paper/) reproduce the published source without changes under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Verify these files against [SHA256SUMS](SHA256SUMS) with `sha256sum -c SHA256SUMS` from the repository root. The hashes match the [Hexagon file record](https://hexagonmath.org/api/v1/works/2611.00658v1/source).

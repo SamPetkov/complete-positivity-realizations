@@ -1,0 +1,3228 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx,booktabs,enumitem}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{placeins}
+\hypersetup{pdftitle={Complete positivity and equilibrium realizations of reversible observations},pdfauthor={Samuil Petkov},pdfsubject={Finite equilibrium realization, reflected rank and copositive dissipation witnesses},pdfkeywords={equilibrium realization, detailed balance, hidden Markov models, reflection positivity, complete positivity, reflected rank, entropy production}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\CP}{\mathcal{CP}}
+\newcommand{\COP}{\mathcal{COP}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\sym}{\operatorname{sym}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\spanof}{\operatorname{span}}
+\newcommand{\arcosh}{\operatorname{arcosh}}
+\newcommand{\artanh}{\operatorname{artanh}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\pos}[1]{[#1]_+}
+\newcommand{\dc}{\Delta_{\mathrm{cp}}}
+\newcommand{\ff}{\mathcal F}
+\graphicspath{{figures/}}
+\title{Complete positivity and equilibrium realizations of reversible observations}
+\author{Samuil Petkov\\
+\small Department of Physics, \'Ecole normale sup\'erieure, Universit\'e PSL, Paris, France\\
+\small samuil.petkov@phys.ens.psl.eu}
+\date{5 September 2026}
+\usepackage{xcolor}
+\definecolor{CrossRef}{HTML}{174CA0}
+\definecolor{CitationGreen}{HTML}{006955}
+\definecolor{ExternalLink}{HTML}{802F3E}
+\definecolor{ProofLink}{HTML}{693A90}
+\hypersetup{colorlinks=true,linkcolor=CrossRef,citecolor=CitationGreen,urlcolor=ExternalLink,filecolor=ProofLink,pdfborder={0 0 0}}
+\providecommand{\proofhref}[2]{\href{#1}{\textcolor{ProofLink}{#2}}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Complete positivity of mirrored observation matrices is necessary for equilibrium realization, but does not ensure compatible equilibrium dynamics. We study stationary finite-state continuous-time Markov chains with instantaneous deterministic labels on a fixed physical clock. For reflection-positive laws with $d$ active labels and reflected rank $r\le d+1$, we construct a detailed-balance realization on the minimal number $r$ of states. Binary rank-four laws with two prediction dimensions per label compress to four states when a finite detailed-balance realization already exists. At $r=d+2$, a rational ten-state chain with six labels passes every mirrored matrix-CP test through one common nonnegative Gram factorization, yet admits no equilibrium realization. A rational seven-time statistic separates its law from all finite equilibrium observation laws, uniformly over hidden dimensions, rates and topology. It gives a positive entropy-production floor for every exact finite reciprocal realization, with conservative constants too small for practical statistical use. The law also has no ordinary symmetric Markov extension on any standard Borel state space at the original clock, despite factorability of its reflected half-path operator. For laws that fail a matrix-CP test, a separate deletion-deficit theorem gives a computable nonlinear dissipation bound.
+\end{abstract}
+\noindent\textbf{Mathematics Subject Classification (2020).} Primary 60J27;
+Secondary 82C05, 15B48.
+
+\noindent\textbf{Keywords.} equilibrium realization; detailed balance; hidden Markov models; reflection positivity; complete positivity; reflected rank; entropy production.
+
+\section{What reversible observations can establish about equilibrium}
+\label{sec:intro}
+An observed trajectory can be invariant under time reversal while its microscopic Markov mechanism violates detailed balance, as established for aggregated and hidden Markov models \citep{WagnerTimmer2000,Chen2011}. The non-uniqueness of aggregated Markov presentations of one observed law is classical \citep{FredkinRice1986,Kienker1989}. The realization question asks whether some finite detailed-balance mechanism produces exactly the observed law. An irreversible presentation alone cannot answer this question: the same law may also admit an equilibrium presentation. We study exact realization with instantaneous deterministic labels on a fixed continuous clock.
+
+At equilibrium, two observed histories read outward from a stationary midpoint are conditionally independent and identically distributed given the hidden midpoint. Every common finite classification of those histories therefore gives a completely positive matrix, a Gram sum of nonnegative vectors. This classical conditional-iid geometry \citep{SteinOzdaglarParrilo2013,BadescuODonnell2020} is stronger than entrywise nonnegative quadratic positivity \citep{Diananda1962,HallNewman1963,PfefferSamper2024}. It also connects the realization question to reflection-positive reconstruction. Reflection positivity supplies a self-adjoint observable semigroup \citep{Klein1978,JorgensenNeebOlafsson2016}, but does not generally supply a larger symmetric Markov process: Arveson's discrete-time nonextendable examples already establish that broader distinction \citep{Arveson1986}.
+
+A related but distinct finite-memory obstruction comes from \citet{FanizzaLumbrerasWinter2024}: some discrete-time processes with finite linear memory have no finite-dimensional quantum realization. There, complete positivity refers to quantum evolution maps; here it refers to entrywise nonnegative Gram factorizations of mirrored classical observation matrices. Neither representation contract settles whether the same continuous-time observed law has a finite ordinary detailed-balance realization with instantaneous labels and the original clock.
+
+The first result is an exact low-rank guarantee. Let $d$ be the number of active labels and $r$ the rank of the full reflected event kernel. Reflection positivity and $r\le d+1$ suffice for an irreducible detailed-balance realization on exactly $r$ states, preserving all labels and every cylinder on the original clock. The construction draws on established low-dimensional positive-realization and binary aggregated-model ideas \citep{Dharmadhikari1963,Heller1965,GrusslerDamm2012,WuJia2025,Siekmann2026} and enforces the label and generator constraints simultaneously.
+
+A complementary compression theorem treats binary rank four when each label has two prediction dimensions: any existing finite detailed-balance realization can be replaced by a four-state one, irrespective of its original hidden-state count. The two replacements must be selected jointly to preserve nonnegative cross rates.
+
+The general low-rank guarantee nevertheless ends at $r=d+1$. A rational ten-state model with six labels and $r=d+2$ passes every mirrored matrix-CP test using one common nonnegative factorization, but has no finite detailed-balance realization of its complete observed law. A seven-time rational statistic separates it from all finite equilibrium observations and certifies a positive dissipation floor across exact compatible models. The obstruction concerns symmetric nonnegative dynamics, rather than incompatible choices of Gram factors for separate windows.
+
+For thermodynamic inference, a violation of one CP test has a quantitative consequence. Observed path-relative entropy vanishes for a reversible law \citep{Roldan2010,Seifert2012}, while counts, waiting times and constraints on microscopic statistics can retain information \citep{Skinner2021,SkinnerWaiting2021,Nitzan2023,AguileraItoKolchinsky2026}. Equilibrium restrictions on binary dwell laws already provide nonequilibrium tests \citep{Tu2008}; Skinner and Dunkel also give reversible observed trajectories with positive certified hidden dissipation \citep{Skinner2021}. Thus reversible observations concealing dissipation are a precedent, not the novelty claim here. Hidden entropy production under coarse graining and for a marginal observer has been treated in stochastic thermodynamics \citep{Esposito2012,PolettiniEsposito2017}, and fits of hidden Markov models to observed data give lower bounds on it \citep{Ehrich2021}. Transition-indexed waiting-time methods \citep{vanderMeer2022,FritzSeifert2026} and recently resolved excursion or cycle methods \citep{Gu2026,Biddle2026} use complementary observation contracts. Here the completely positive deletion deficit of an arbitrary matched classifier gives a nonlinear entropy-production bound independent of the finite hidden dimension and topology. Its convex weight and copositive dual have classical geometric antecedents \citep{DucuaraSkrzypczyk2020}; the contribution is their link to microscopic Markov path divergence. Finite-observable certificates for dissipation plus a positive price per hidden state require global model calibration \citep{Aznagulov2026Architecture}. Our explicit separation concerns the unpenalized union of finite equilibrium architectures.
+
+Section~\ref{sec:model} fixes the observation contract. Section~\ref{sec:realization} states the low-rank realization and binary compression theorems, followed by the all-window-CP counterexample. Section~\ref{sec:main} gives the finite-window dissipation theorem, followed by one reversible benchmark and fixed-rule sampling guarantees. All full proofs, the rational counterexample and the additional robustness and kinetic comparisons are included after the references. Exact finite equilibrium nonexistence and a positive dissipation infimum remain distinct throughout. \emph{Scope.} Classical ingredients are credited to the cited sources, and all results are stated for the observation contract of Section~\ref{sec:model} only.
+
+\section{Observation model and physical conventions}
+\label{sec:model}
+Let $X$ be a finite, irreducible, stationary continuous-time Markov chain with row generator $Q$, stationary law $\pi$ and reciprocal support: $q_{xy}>0$ if and only if $q_{yx}>0$. Missing reciprocal pairs are allowed. Every microscopic state is even under physical time reversal. Write
+\begin{equation}
+ \sigma(Q)=\sum_{x<y}(\pi_xq_{xy}-\pi_yq_{yx})
+                 \log\frac{\pi_xq_{xy}}{\pi_yq_{yx}}.
+ \label{eq:sigma}
+\end{equation}
+An absent pair contributes zero. We set $k_{\mathrm B}=1$ and use natural logarithms. Identification with physical dissipation requires thermodynamically resolved transitions and the appropriate local detailed-balance interpretation \citep{Seifert2012}.
+
+Observe $Y_t=h(X_t)$ for an arbitrary instantaneous label map. We call a realization equilibrium when its microscopic generator satisfies ordinary detailed balance. Exact realization means equality of the complete stationary cadlag observed law at every physical time. No state-count or topology constraint is imposed on a competing finite realization.
+
+\section{A sharp rank boundary for finite equilibrium realization}
+\label{sec:realization}
+For this section the observed stationary path law $P$ is reversible.
+Let $d$ be its number of active labels. For bounded future cylinder
+functions, define the reflected form
+\begin{equation}
+ [f,g]_R=\E_P[(\theta f)g],
+ \label{eq:reflection-form}
+\end{equation}
+where $\theta f$ reads the same functional outward into the past.
+Reflection positivity means $[f,f]_R\ge0$ for every real cylinder
+function $f$. Equivalently, every mirrored matrix formed from a common
+finite cylinder partition is positive semidefinite. Quotienting by the
+null space gives a real Hilbert space $\mathcal H$ of dimension $r$,
+the \emph{reflected rank}. If the supplied CTMC has $n$ states, midpoint
+conditioning gives $r\le n$. This rank concerns the entire observed
+law; it is neither the rank of one motif matrix nor its CP-rank.
+
+\begin{theorem}[Minimal equilibrium realization at low reflected rank]
+\label{thm:rank}
+Suppose $P$ is the reversible stationary law of instantaneous
+deterministic labels of a finite irreducible CTMC and is reflection
+positive, with $d$ active labels and reflected rank $r=\dim\mathcal H$.
+If $r\le d+1$, then $P$ has an exact irreducible
+detailed-balance CTMC realization with $r$ states, the same labels
+and the same physical clock. No finite CTMC realization of $P$ can
+have fewer than $r$ states.
+\end{theorem}
+
+The reflected representation consists of a self-adjoint generator
+$A\le0$, a unit stationary vector $v$, and orthogonal label projections
+$E_a$ whose label spaces $\mathcal H_a=E_a\mathcal H$ decompose
+$\mathcal H$.
+At rank $d$, every label space is one-dimensional and positivity of
+short-time observed transitions makes $A$ a symmetric Metzler matrix.
+At rank $d+1$, only one label space can be two-dimensional.
+The proof rotates that space using the dual of its acute future-event
+cone. Invariance under its killed semigroup controls the internal
+rate, while the same dual cone controls every cross-label rate.
+The resulting symmetric Metzler matrix $B$ has a strictly positive
+unit null vector $w$. Thus $Q=\diag(w)^{-1}B\diag(w)$ is the required row
+generator, with stationary masses $w_i^2$.
+Appendix~\ref{app:rank} gives the reconstruction, endpoint rotation
+and full-cylinder verification.
+
+Low-dimensional positive realization has substantial predecessors.
+A conditional-rank theorem of Dharmadhikari, whose low-rank corollary
+credits an announcement by Fox, supplies finite discrete-time
+Markov realizations when all conditional ranks are at most two
+\citep[Corollary~2.1]{Dharmadhikari1963}.
+For every sampling interval $\Delta>0$, his conditional word rank
+$n_\Delta(a)$ equals $\dim\mathcal H_a$ here, as proved in
+Appendix~\ref{app:rank-dictionary}. Thus the ordinary $r$-state
+discrete-time realization count on this slice is already supplied
+by that corollary. Invariant polyhedral cones are classical
+realization data \citep{Heller1965,Fliess1975}.
+Symmetric scalar positive realization is treated by
+\citet{GrusslerDamm2012}.
+For binary three-state aggregated models, an explicit rotation to a
+detailed-balance equivalent appears in the author preprint of
+\citet{WuJia2025}, Appendix~A; related binary equivalence classes are
+analyzed by \citet{Siekmann2026}.
+Theorem~\ref{thm:rank} concerns simultaneous preservation of every
+label projection and every continuous-time cylinder. It requires
+no renewal assumption. For example, a four-state equilibrium chain
+with labels $(a,a,b,c)$ can have rank four and entrance-dependent
+visits to $a$; an exact example is given at the end of
+Appendix~\ref{app:rank}.
+
+The binary case with two two-dimensional label spaces admits a further
+compression when an equilibrium presentation is already available.
+The space $V$ below is the span of conditional future-cylinder
+functions; at equilibrium it is isometric to the reflected space
+$\mathcal H$.
+
+\begin{theorem}[Minimal binary equilibrium compression]
+\label{thm:binary-compression}
+Let $Q$ be a finite irreducible detailed-balance CTMC with two
+nonempty instantaneous deterministic labels $a,b$, and let $V$ be
+the smallest real space of state functions containing $\one$ and
+invariant under $Q$ and the two label masks $\one_a,\one_b$. If
+\begin{equation}
+ \dim V=4,\qquad \dim(\one_aV)=\dim(\one_bV)=2,
+ \label{eq:binary-rank-profile}
+\end{equation}
+then its stationary observed law has an exact irreducible
+four-state detailed-balance realization, with two states per label
+and the same physical clock. Four states are minimal among all
+finite CTMC realizations of that law. The original number of states
+in either label is unrestricted.
+\end{theorem}
+
+Each label's prediction coordinate can be normalized to have
+conditional mean zero and variance one. Detailed balance then
+expresses the cross-label action by a bilinear rate kernel.
+Conditional destination means make this kernel nonnegative on two
+crossing strips. Since its value at the origin is positive, one
+outer corner is positive. Retaining that corner and replacing the
+opposite coordinates by their negative reciprocals supplies two
+two-point measures with matching moments and nonnegative cross
+rates. The retained extrema also determine the signs of both
+internal rates. Appendix~\ref{app:binary-compression} verifies the
+generator, full cylinder law, irreducibility and minimality.
+Dharmadhikari's conditional-rank corollary cited above supplies the
+ordinary four-state realization count for each sampled binary law;
+Theorem~\ref{thm:binary-compression} preserves detailed balance and
+the entire continuous clock in one realization. Its assumption of
+an existing equilibrium presentation is essential to the stated
+compression result.
+
+Every equilibrium realization passes all mirrored matrix-CP tests.
+Theorem~\ref{thm:rank} shows that reflection positivity alone
+suffices at $r\le d+1$. The next result places a limitation exactly
+one rank increment beyond that general sufficient regime.
+
+\begin{theorem}[All-window complete positivity without a finite equilibrium lift]
+\label{thm:allcp}
+There exists a ten-state irreducible stationary CTMC with rational
+rates, reciprocal support and six instantaneous deterministic labels
+whose full observed law is reversible and has reflected rank eight.
+For every positive window and every finite measurable matched
+classifier, its mirrored matrix is completely positive, with a
+common factorization through the ten microscopic coordinates.
+Nevertheless, no finite stationary detailed-balance CTMC with
+instantaneous deterministic labels has that same full observed
+law on the same clock, at any hidden-state count.
+\end{theorem}
+
+The construction uses five core states sharing one label and five
+distinct probe labels. Core states carry unit-circle prediction
+points $p_i$. Nonnegative affine probe rates cut out their polygon.
+In any hypothetical equilibrium realization, the same observed law
+forces every competing core state into that polygon. Its second
+moment saturates the unit-radius bound, so all these states lie at
+the original vertices, with the original aggregate masses.
+Detailed balance would then impose symmetric nonnegative
+conductances between the vertices. A rational separating identity
+rules them out. Appendix~\ref{app:allcp} supplies the full generator,
+the common all-window factorization and the argument over every
+competing state count. The example has one three-dimensional label
+space and five one-dimensional spaces: $r=d+2$.
+
+Discrete-time reflection-positive processes without symmetric Markov extensions
+were already constructed by \citet{Arveson1986}. His extension
+contract allows arbitrary standard Borel state spaces, and his
+obstruction uses nonfactorability of the reflected half-path
+operator. Theorem~\ref{thm:allcp} is a finite continuous-time
+construction satisfying the stronger all-window matrix-CP
+condition. The connection can be made exact: for the observed
+half-path $L^2$ space, all these partition matrices are CP if and
+only if its reflected operator $\mathsf K$ is factorable as $B^*B$
+with $B$ order-preserving. Appendix~\ref{app:extensions} proves
+this comparison using Arveson's closed-cone theorem. For the
+construction above, $B$ is simply conditional future expectation
+given the original ten-state midpoint.
+The continuous-time symmetric-extension setting was subsequently
+discussed by Mitter \citep[pp.~104--105]{Mitter1991}; the present
+observed finite-CTMC law is continuous in probability.
+We retain the explicit standard Borel, ordinary-symmetry and
+deterministic-observation contract below. The historical
+formulation alone is not a present-day priority determination.
+Ordinary symmetry leaves microscopic state values unchanged
+under reversal; no additional odd-variable involution is allowed.
+
+\begin{corollary}[No ordinary symmetric same-clock extension]
+\label{cor:general-extension}
+The observed law in Theorem~\ref{thm:allcp} has no realization as an
+instantaneous deterministic Borel observation of a stationary
+two-sided ordinary symmetric Markov process on a standard Borel
+state space, at the same continuous clock.
+\end{corollary}
+
+The proof extends the polygon rigidity to measurable prediction
+points. Saturation leaves only ten observable prediction classes.
+A finite-valued conductance lemma then reproduces the finite
+observable restriction by a finite detailed-balance generator,
+contradicting the same rational certificate. The observed law supplies an
+analytic semigroup on its finite-dimensional observable image;
+no global microscopic continuity, jump kernel, finite rate, or
+generator-domain condition on the class indicators is assumed.
+This conclusion is a continuous-clock
+extension statement; it does not settle the extension problem
+for an isolated sampled discrete-time process.
+
+Exact equilibrium nonexistence alone does not establish a positive
+dissipation infimum or resistance to approximation. For this law,
+a finite-observation certificate gives both conclusions explicitly.
+Let $\mathcal E_{\mathrm{fin}}$ contain all stationary finite
+detailed-balance CTMC observation laws on these six labels, with
+unrestricted hidden dimensions, rates and topology; reducible models
+are allowed. Enumerate finite strictly increasing rational time
+tuples containing zero as $(\mathcal T_m)_{m\ge1}$ and set
+\begin{equation}
+ D(P,P')=\sum_{m\ge1}2^{-m}\tv(P_{\mathcal T_m},P'_{\mathcal T_m}).
+ \label{eq:cylinder-metric-main}
+\end{equation}
+
+\begin{theorem}[An explicit certificate beyond matrix-CP tests]
+\label{thm:closure}
+For the law $P$ in Theorem~\ref{thm:allcp}, put $h=10^{-3}$,
+$t=10^{-7}$ and
+\begin{equation}
+ \mathcal T=(0,t,h,h+t,h+2t,2h+t,2h+2t),\qquad T=2(h+t).
+ \label{eq:certificate-times-main}
+\end{equation}
+The rational word statistic
+$W\colon\{a,b_1,\ldots,b_5\}^7\to[0,1]$ specified in
+\eqref{eq:certificate-score}--\eqref{eq:certificate-normalization},
+together with the constants $c=1/2+1/(192B)$ and
+$\eta=71/(4800B)>0$ defined there, satisfies
+\begin{equation}
+ \E_PW\ge c+\eta,\qquad
+ \sup_{P'\in\mathcal E_{\mathrm{fin}}}\E_{P'}W\le c.
+ \label{eq:certificate-separation-main}
+\end{equation}
+Consequently, if $m_0$ indexes $\mathcal T$ in
+\eqref{eq:cylinder-metric-main},
+\begin{equation}
+ \inf_{P'\in\mathcal E_{\mathrm{fin}}}D(P,P')\ge2^{-m_0}\eta>0,
+ \qquad I_\infty(P):=\inf_{Q\text{ exactly compatible}}\sigma(Q)
+                 \ge\frac{8\eta^2}{T}>0.
+ \label{eq:robust-positive-floor}
+\end{equation}
+The second infimum ranges over all finite irreducible stationary
+reciprocal CTMCs with instantaneous deterministic labels producing
+exactly $P$ on the same clock.
+\end{theorem}
+
+The score tests whether predictions near the polygon vertices
+can evolve consistently with a prescribed rational finite-lag action.
+Every mismatch of an unknown competitor with this action enters
+an observed residual penalty; no model fit or rate bound is assumed.
+A first-moment polygon estimate controls rounding errors using a
+weakly monotone dual field, including its zero-coercivity pairs.
+Appendix~\ref{app:closure} gives the construction and the
+reversibilization argument for the entropy-production bound.
+The margin is approximately $1.2398\times10^{-26}$, so the certificate
+establishes effective separation without practical statistical power.
+Thus all matrix-CP deficits can vanish while a finite observed
+statistic certifies a positive hidden-dissipation floor. The theorem
+below instead applies when a tested matrix itself fails CP.
+
+\section{A population bound for arbitrary finite classifiers}
+\label{sec:main}
+Fix a half-window $\tau>0$ and one measurable finite classifier $\Phi$. Write $Y^{\leftarrow}_0=Y_0$ and $Y^{\leftarrow}_s=h(X_{(-s)-})$ for $s>0$, using the usual right-continuous reversal. Deterministic endpoints are almost surely not jump times. Define
+\begin{equation}
+ A=\Phi((Y^{\leftarrow}_s)_{0\le s\le\tau}),\qquad
+ B=\Phi((Y_s)_{0\le s\le\tau}),\qquad
+ M_{ij}=\Pp(A=i,B=j),\quad S=\frac{M+M^{\mathsf T}}2.
+ \label{eq:motif}
+\end{equation}
+The past is read \emph{outward} from the midpoint, using the same rule as the future. The full record has duration $2\tau$. A common stochastic classifier is also allowed when independent auxiliary randomness is used on the two halves. Arbitrary correlated detector memory is not covered by this observation contract. This distinction matters for entropy inference from last-visited records \citep{Martinez2019,HartichGodec2024,BiskerReply2024}.
+
+For $m$ categories, let $\CP_m=\{\sum_r u_ru_r^{\mathsf T}:u_r\ge0\}$ and $\COP_m=\{W=W^{\mathsf T}:u^{\mathsf T}Wu\ge0\ \forall u\ge0\}$. Pairings sum over \emph{ordered} indices. Set
+\begin{align}
+ \dc(S)&=1-\max\{\one^{\mathsf T}G\one:G\in\CP_m,\ 0\le G\le S\},
+ \label{eq:deletion}\\
+ \ff(v)&=\sqrt v\,\artanh\sqrt v
+       =\sum_{k=1}^{\infty}\frac{v^k}{2k-1},\quad 0\le v<1.
+ \label{eq:F}
+\end{align}
+All inequalities in \eqref{eq:deletion} are entrywise. The retained mass $1-\dc(S)$ is the largest completely positive fraction of $S$; equivalently, $\dc$ is the convex resource weight with normalized completely positive matrices as the free set \citep{DucuaraSkrzypczyk2020}. The dual representation below is this classical weight geometry specialized to categorical pair distributions. General copositive optimization need not be computationally tractable.
+
+\begin{theorem}[Finite-window dissipation witness]
+\label{thm:main}
+Under the finite reciprocal CTMC observation contract of Section~\ref{sec:model}, without requiring observed reversibility, let $\sigma(Q)$ be as in \eqref{eq:sigma}, $M,S$ as in \eqref{eq:motif}, and $\dc,\ff$ as in \eqref{eq:deletion}--\eqref{eq:F}. Then
+\begin{equation}
+ \boxed{\quad \sigma(Q)\ \ge\ \frac2\tau\ff(\dc(S)).\quad}
+ \label{eq:main}
+\end{equation}
+In particular, for any symmetric copositive $W$ with $W_{ij}\ge-1$, put
+$v_W=\pos{-\ip W M}$. Then $0\le v_W\le\dc(S)<1$ and
+\begin{equation}
+ \sigma(Q)\ge\frac2\tau\ff(v_W)\ge\frac{2v_W}{\tau}.
+ \label{eq:dualbound}
+\end{equation}
+At equilibrium $M$ is completely positive. Conversely, $\dc(S)=0$ holds exactly when $S$ is completely positive; this is a statement about one tested matrix, not a characterization of the entire observed process.
+\end{theorem}
+
+\begin{proof}[Proof of the thermodynamic bound]
+Condition on $X_0=x$ and write $a_{xi}=\Pp(A=i\mid X_0=x)$ and $b_{xi}=\Pp(B=i\mid X_0=x)$. Conditional independence gives $M=\sum_x\pi_xa_xb_x^{\mathsf T}$. Define
+\begin{equation}
+ z_{xi}=\sqrt{a_{xi}b_{xi}},\qquad
+ G=\sum_x\pi_x z_xz_x^{\mathsf T},\qquad
+ H_x=\sum_i\sqrt{a_{xi}b_{xi}}.
+ \label{eq:gram}
+\end{equation}
+The arithmetic--geometric mean inequality gives $0\le G\le S$, and $G$ is completely positive. Its diagonal equals that of $S$. Thus
+\begin{equation}
+ \dc(S)\le \delta:=1-\one^{\mathsf T}G\one
+              =\sum_x\pi_x(1-H_x^2).
+ \label{eq:delta}
+\end{equation}
+The elementary relative-entropy/affinity inequality, proved in Appendix~\ref{app:affinity}, is
+\begin{equation}
+ J(p,q):=\KL(p\Vert q)+\KL(q\Vert p)
+       \ge4\ff(1-H(p,q)^2).
+ \label{eq:Jeffreys}
+\end{equation}
+Convexity of $\ff$ then gives $\sum_x\pi_xJ(a_x,b_x)\ge4\ff(\delta)$.
+The stationary reverse generator is $q^\dagger_{xy}=\pi_yq_{yx}/\pi_x$. Past half-paths conditioned on $x$ have its forward law. The two averaged conditional path divergences, before classification, are each $\tau\sigma(Q)$. Applying data processing in both directions yields
+\begin{equation}
+ 4\ff(\dc(S))\le4\ff(\delta)
+     \le\sum_x\pi_xJ(a_x,b_x)\le2\tau\sigma(Q).
+ \label{eq:chain}
+\end{equation}
+The path identities, support issues and coefficient $2/\tau$ are justified in Appendix~\ref{app:path}. For a copositive $W\ge-1$, $-\ip W S\le\one^{\mathsf T}(S-G')\one$ for every feasible $G'$ in \eqref{eq:deletion}. This proves \eqref{eq:dualbound}. At equilibrium $a_x=b_x$, yielding the claimed factorization of $M$. The remaining cone assertions follow from Proposition~\ref{prop:duality}.
+\end{proof}
+
+\begin{proposition}[Optimized witnesses and coarsening]
+\label{prop:duality}
+For any symmetric nonnegative $S$ of total mass one,
+\begin{equation}
+ \dc(S)=\sup\{-\ip W S:W\in\COP_m,\ W_{ij}\ge-1\}.
+ \label{eq:duality}
+\end{equation}
+The primal maximum exists and has $\diag G=\diag S$. If $K$ is any nonnegative row-stochastic matrix, then
+\begin{equation}
+ \dc(K^{\mathsf T}SK)\le\dc(S).
+ \label{eq:contraction}
+\end{equation}
+Consequently refining the same classifier on both halves cannot decrease the optimized deficit at fixed $\tau$; independent matched relabeling cannot increase it.
+\end{proposition}
+The proof in Appendix~\ref{app:cone} uses only finite-dimensional separation and nonnegative Gram factors. A zero deficit is not a certificate of an equilibrium Markov realization. In particular, compatible factorizations at separate window lengths need not form one Markov semigroup.
+
+For overlapping relabeling channels the contraction can be quantified:
+\begin{equation}
+ \dc(K^{\mathsf T}SK)\le c(K)\dc(S),\qquad
+ c(K)=1-\min_{i,j}\left(\sum_a\sqrt{K_{ia}K_{ja}}\right)^2.
+ \label{eq:channel-main}
+\end{equation}
+The coefficient is sharp over all symmetric nonnegative probability matrices,
+as proved in Appendix~\ref{app:cone}. Sharpness over physically compatible
+CTMC motif matrices is a separate question. Leaving a censoring class isolated
+can give $c(K)=1$ even when active classes overlap.
+
+\section{Five motif classes and an explicit reversible benchmark}
+\label{sec:example}
+Arrange five active motif classes on the cycle $C_5$, and reserve class $0$ for censoring or nonselection. With $A_5$ its adjacency matrix, let $W=J_5-2A_5$ on the active classes and put zero in its censoring row and column. This is the classical Horn copositive witness. A short proof is given in Appendix~\ref{app:horn}. Define
+\begin{equation}
+ Z=2\mathbf1_{\{A\sim B\}}-\mathbf1_{\{A\ne0,\,B\ne0\}},
+ \qquad v=\pos{\E Z}.
+ \label{eq:score}
+\end{equation}
+Here adjacency excludes equal classes. The observable score takes values in $\{-1,0,1\}$, and
+\begin{equation}
+ \boxed{\quad\sigma\ge\frac2\tau\ff(v)\ge\frac{2v}{\tau}.\quad}
+ \label{eq:cyclebound}
+\end{equation}
+At equilibrium, conditional on both classes being active, their adjacency probability cannot exceed $1/2$. This implication is used only when the conditioning event has positive probability; censored records are retained in the unconditional score.
+
+\subsection{Calibration against an attained full-law optimum}
+The inherited construction \citep{PetkovHidden} has five visible states, one common label $H$ for twenty hidden states, and
+\begin{equation}
+ R=I+\frac35 A_5+\frac1{100}(J_5-I-A_5),\qquad
+ f(t)=\lambda e^{-\lambda t}R,\qquad \lambda=\frac{111}{5}.
+ \label{eq:fixture}
+\end{equation}
+Visible stationary masses are $1/10$, total hidden mass is $1/2$, and the symmetric direct visible flows are $F_{ij}=1/100$ for $i\ne j$. Here $R_{ij}$ is the stationary occurrence rate of an excursion from visible state $i$ through $H$ to visible state $j$, including returns. The full observed stationary process is reversible. Its exact minimum entropy production among finite reciprocal realizations is
+\begin{equation}
+ I_{\infty}^{\mathrm{full}}=
+ \frac{3\sqrt{111}}5\arcosh\frac{20}{17}
+ \simeq3.70232333.
+ \label{eq:exact}
+\end{equation}
+Appendix~\ref{app:benchmark} supplies the microscopic channels, stationarity, the inherited sharp lower bound and attainment. This value is used for calibration; it is \emph{not} claimed to be determined by a single motif matrix.
+
+For a half-record starting in $H$, let $\Phi$ return the first visible state reached by time $\tau$. Return $0$ if no visible state is reached, or if the midpoint starts in a visible state. For $q=e^{-\lambda\tau}$ and $t_\tau=(1-q)^2/\lambda$, direct stationary calculation gives
+\begin{equation}
+ M=\begin{pmatrix}
+ (1+q^2)/2 & q(1-q)\one^{\mathsf T}/10\\
+ q(1-q)\one/10 & t_\tau R
+ \end{pmatrix},\qquad
+ v=\frac9{10}t_\tau.
+ \label{eq:M}
+\end{equation}
+The whole six-category matrix is positive definite, not just its active principal block. Its optimized deficit equals this same score: $\dc(M)=v$, by an explicit primal Gram certificate in Appendix~\ref{app:benchmark}.
+
+The linear bound is largest at $x=\lambda\tau$ solving $e^x=1+2x$, with $x\simeq1.25643121$. It gives $0.73307588$ in the chosen inverse-time unit. At the same window the nonlinear bound is $0.73820904$, approximately $19.9\%$ of \eqref{eq:exact}. The nonlinear optimum is not asserted to occur at the linear optimizer. These decimals are numerical evaluations of proved formulas.
+
+
+
+\subsection{A finite noise tolerance}
+Independently on each half, keep an active class with probability $1-\eta$ and replace it by a uniform class in $\{1,\ldots,5\}$ with probability $\eta$. Class $0$ is unchanged. This is the same stochastic map in both directions, so it preserves the validity of the thermodynamic test. The new score is exactly
+\begin{equation}
+ \E Z_\eta=t_\tau
+ \left[\frac{78}{25}(1-\eta)^2-\frac{111}{50}\right].
+ \label{eq:noise}
+\end{equation}
+It is positive precisely for
+\begin{equation}
+ \eta<\eta_*:=1-\sqrt{\frac{37}{52}}\simeq0.15647261.
+ \label{eq:threshold}
+\end{equation}
+In fact, the whole noisy matrix has
+$\dc(M_\eta)=\pos{\E Z_\eta}$: it enters the completely positive cone
+exactly at $\eta_*$. Appendix~\ref{app:benchmark} gives a nonnegative Gram
+certificate on both sides of this threshold. Complete positivity at one
+window does not imply equilibrium realizability of the full process.
+This is a population robustness threshold for \emph{uniform motif relabeling}, not a universal detector-error tolerance. It does not cover asymmetric filters or arbitrary errors in transition times. Both reversibility and positive semidefiniteness of the matrix are preserved by this matched corruption.
+
+\begin{figure}[t]
+ \centering\includegraphics[width=.84\linewidth]{noise_tolerance.pdf}
+ \caption{Normalized mean witness under independent uniform relabeling of the active motif categories, at any fixed positive half-window. The exact zero is $1-\sqrt{37/52}$. Relabeling never creates a violation for an equilibrium process; here it gradually removes the available signal.}
+ \label{fig:noise}
+\end{figure}
+
+The benchmark can also be extended to a reciprocal 50-state copy-switch model in which every observed label is many-to-one. Its full observed law remains reversible and its tested matrix remains positive definite with a strictly positive CP witness for every finite positive switching vector. Appendix~\ref{app:lift} gives the construction and exact score. This is a robustness extension of the non-CP benchmark, separate from the all-window-CP counterexample of Theorem~\ref{thm:allcp}.
+
+A four-stage driven cycle supplies a second check of the finite-window certificate. With two compound labels, it has a reversible observed law and a quadratic weak-driving signal, whereas the specified persistence mutual-information certificate of \citet{AnonymousHiddenDissipation2026} is quartic on the same data. This binary example tests estimator strength, rather than CP versus PSD. The exact formulas, heterogeneous-rate radius and comparison are in Appendix~\ref{app:catalytic-baseline}.
+
+\section{Finite-data statements and their assumptions}
+\label{sec:statistics}
+Population inequalities and empirical confidence bounds are different assertions. Fix $\Phi$, $\tau$ and the cycle assignment in advance, or choose them using training records independent of the test records. For $n$ independent stationary snippets, let $\overline Z_n$ be the average score. Hoeffding's inequality \citep{Hoeffding1963} gives, with probability at least $1-\alpha$,
+\begin{equation}
+ \sigma\ge\frac2\tau\ff\left(
+ \pos{\overline Z_n-\sqrt{2\log(1/\alpha)/n}}\right).
+ \label{eq:iid}
+\end{equation}
+The three-valued score also permits a sharper construction using classical exact binomial confidence limits \citep{ClopperPearson1934}. Let $N$ be the number of nonzero scores and $K$ the number of positive scores. Write $L(k,n;\gamma)$ for the one-sided exact binomial lower endpoint, defined in Appendix~\ref{app:stats}. With probability at least $1-\alpha$,
+\begin{equation}
+ \sigma\ge\frac2\tau\ff\!\left(
+ L(N,n;\alpha/2)\,
+ \pos{2L(K,N;\alpha/2)-1}\right).
+ \label{eq:binomialconfidence}
+\end{equation}
+An exact equilibrium test follows by conditioning on $N$: under equilibrium $K$ has law $\operatorname{Bin}(N,p)$ with $p\le1/2$. Its upper tail at $p=1/2$ is a valid conservative $p$-value. This is a test of the specified equilibrium model class, not a diagnosis of which microscopic assumption fails.
+
+For a single stationary trajectory, the same event-transfer proof applies to nonoverlapping snippets separated by gaps only when an external hidden-state mixing bound is justified. With the bound $b(g)$ in \eqref{eq:mix}, the independent-snippet failure probability increases by at most $(n-1)b(g)$. Appendix~\ref{app:stats} gives this assumption, training and candidate-selection corrections, exact binomial power and contamination bounds. Empirical autocorrelation is not substituted for a hidden-state mixing guarantee.
+
+\section{Interpretation and remaining scope}
+Mirrored observed histories distinguish matrix positivity, equilibrium realization and dissipation. A non-CP tested matrix certifies a uniform positive entropy-production floor for compatible finite reciprocal mechanisms. At reflected rank $r\le d+1$, reflection positivity gives a minimal exact finite equilibrium realization. Beyond that regime, even a common CP hierarchy need not admit dynamically compatible equilibrium rates. The rational example makes the rank-gap guarantee sharp in general, without classifying every alphabet/rank pair or label-block geometry.
+
+The realization and thermodynamic conclusions have different quantifiers. Theorem~\ref{thm:allcp} excludes every exact finite ordinary detailed-balance CTMC; Corollary~\ref{cor:general-extension} also excludes arbitrary-state stationary ordinary symmetric Markov extensions. The finite-word separation in Theorem~\ref{thm:closure}, rather than exact nonexistence alone, supplies an explicit positive entropy-production floor over all exact compatible finite reciprocal models. Its very small margin does not provide a practical sample-size guarantee. Theorem~\ref{thm:main} gives a different positive floor when a finite observed matrix fails CP; neither bound is asserted to attain the full-law dissipation optimum. All results retain instantaneous labels, the original clock and even microscopic time-reversal parity. Correlated detector memory and generalized odd-variable reversal require different contracts.
+
+\paragraph{Reproducibility.}
+The appendices give complete proofs and exact rational specifications of the generators, observable spaces, facet and conductance certificates, finite-window formulas and confidence calculations. Numerical evaluations illustrate analytical results and are not proofs of the all-time or arbitrary-state-count claims. The ancillary file \texttt{anc/check\_certificate.py} (Python standard library only) recomputes, in exact rational arithmetic and, for the target bounds, outward-rounded rational interval arithmetic, the data of Theorem~\ref{thm:allcp} and every numerical input of the certificate in Theorem~\ref{thm:closure}, including the target bounds \eqref{eq:certificate-target-moments}.
+
+\section*{AI assistance disclosure}
+OpenAI GPT-5.6 Sol, accessed through ChatGPT and Codex, was used to develop and audit the proofs, exact certificates and numerical experiments, and for drafting. Anthropic Claude Opus 5.5, used through Claude Code, was used for editing, an exact-arithmetic verification of the certificate in Theorem~\ref{thm:closure}, the improved constants, and the ancillary checker. The author reviewed and takes responsibility for every statement and proof. AI systems are not authors of this work, and the work has not been peer reviewed.
+
+\FloatBarrier
+\par\medskip\noindent\textbf{Supplementary material.}\enspace
+The \proofhref{https://github.com/SamPetkov/complete-positivity-realizations}{companion repository on GitHub} contains the supporting material and a guide to its scope.
+The \href{https://hexagonmath.org/2611.00658v1}{original version on Hexagon} remains available.
+\par\medskip
+\begin{thebibliography}{99}
+\bibitem{Roldan2010} E. Rold\'an and J. M. R. Parrondo, Estimating dissipation from single stationary trajectories, \emph{Phys. Rev. Lett.} \textbf{105}, 150607 (2010), doi:10.1103/PhysRevLett.105.150607.
+\bibitem{Seifert2012} U. Seifert, Stochastic thermodynamics, fluctuation theorems and molecular machines, \emph{Rep. Prog. Phys.} \textbf{75}, 126001 (2012), doi:10.1088/0034-4885/75/12/126001.
+\bibitem{Skinner2021} D. J. Skinner and J. Dunkel, Improved bounds on entropy production in living systems, \emph{Proc. Natl. Acad. Sci. USA} \textbf{118}, e2024300118 (2021), doi:10.1073/pnas.2024300118.
+\bibitem{SkinnerWaiting2021} D. J. Skinner and J. Dunkel, Estimating entropy production from waiting time distributions, \emph{Phys. Rev. Lett.} \textbf{127}, 198101 (2021), doi:10.1103/PhysRevLett.127.198101.
+\bibitem{Nitzan2023} E. Nitzan, A. Ghosal and G. Bisker, Universal bounds on entropy production inferred from observed statistics, \emph{Phys. Rev. Research} \textbf{5}, 043251 (2023), doi:10.1103/PhysRevResearch.5.043251.
+\bibitem{vanderMeer2022} J. van der Meer, B. Ertel and U. Seifert, Thermodynamic inference in partially accessible Markov networks: A unifying perspective from transition-based waiting time distributions, \emph{Phys. Rev. X} \textbf{12}, 031025 (2022), doi:10.1103/PhysRevX.12.031025.
+\bibitem{Diananda1962} P. H. Diananda, On non-negative forms in real variables some or all of which are non-negative, \emph{Math. Proc. Cambridge Philos. Soc.} \textbf{58}, 17--25 (1962), doi:10.1017/S0305004100036185.
+\bibitem{HallNewman1963} M. Hall, Jr. and M. Newman, Copositive and completely positive quadratic forms, \emph{Math. Proc. Cambridge Philos. Soc.} \textbf{59}, 329--339 (1963), doi:10.1017/S0305004100036951.
+\bibitem{PfefferSamper2024} M. Pfeffer and J. A. Samper, The cone of $5\times5$ completely positive matrices, \emph{Discrete Comput. Geom.} \textbf{71}, 442--466 (2024), doi:10.1007/s00454-023-00620-y.
+\bibitem{PetkovHidden} S. Petkov, \emph{Entropy Production under Hidden-State Reduction: Exact Safety and Statistical Limits}, with Technical Supplement, unpublished manuscript, 4 October 2026. The inherited result is the supplement's exact five-cycle dissipation theorem; Appendix~\ref{app:benchmark} reproduces a self-contained proof of the comparison value used here.
+\bibitem{Hoeffding1963} W. Hoeffding, Probability inequalities for sums of bounded random variables, \emph{J. Amer. Statist. Assoc.} \textbf{58}, 13--30 (1963), doi:10.1080/01621459.1963.10500830.
+\bibitem{ClopperPearson1934} C. J. Clopper and E. S. Pearson, The use of confidence or fiducial limits illustrated in the case of the binomial, \emph{Biometrika} \textbf{26}, 404--413 (1934), doi:10.1093/biomet/26.4.404.
+\bibitem{MotzkinStraus1965} T. S. Motzkin and E. G. Straus, Maxima for graphs and a new proof of a theorem of Tur\'an, \emph{Canad. J. Math.} \textbf{17}, 533--540 (1965), doi:10.4153/CJM-1965-053-6.
+\bibitem[Aguilera et~al.(2026)]{AguileraItoKolchinsky2026}
+M.~Aguilera, S.~Ito, and A.~Kolchinsky,
+\emph{Inferring Entropy Production in Many-Body Systems Using Nonequilibrium Maximum Entropy},
+Physical Review Letters \textbf{136}, 077101 (2026),
+\href{https://doi.org/10.1103/xgkj-dxzh}{doi:10.1103/xgkj-dxzh}.
+
+\bibitem[Anonymous(2026)]{AnonymousHiddenDissipation2026}
+Anonymous,
+\emph{An architecture-independent dissipation floor for alternating-renewal observations},
+Zenodo preprint (unrefereed), version 1.1.0-candidate, 3 October 2026,
+\href{https://doi.org/10.5281/zenodo.23118474}{doi:10.5281/zenodo.23118474}.
+The fixed-window Corollary~7 does not require renewal.
+
+\bibitem[Fritz and Seifert(2026)]{FritzSeifert2026}
+J.~H.~Fritz and U.~Seifert,
+\emph{Waiting-time-based entropy estimators in continuous space without Markovian events},
+Physical Review E \textbf{114}, 034109 (2026),
+\href{https://doi.org/10.1103/zj2b-w93z}{doi:10.1103/zj2b-w93z}.
+
+\bibitem[Stein et~al.(2013)]{SteinOzdaglarParrilo2013}
+N.~D.~Stein, A.~Ozdaglar, and P.~A.~Parrilo,
+\emph{Exchangeable Equilibria, Part I: Symmetric Bimatrix Games},
+\href{https://arxiv.org/abs/1307.3586}{arXiv:1307.3586} (2013).
+
+\bibitem[B\u{a}descu and O'Donnell(2020)]{BadescuODonnell2020}
+C.~B\u{a}descu and R.~O'Donnell,
+\emph{Lower Bounds for Testing Complete Positivity and Quantum Separability},
+in \emph{LATIN 2020: Theoretical Informatics},
+Lecture Notes in Computer Science \textbf{12118}, 375--386 (Springer, 2020),
+\href{https://doi.org/10.1007/978-3-030-61792-9_30}{doi:10.1007/978-3-030-61792-9\_30}.
+
+\bibitem[Ducuara and Skrzypczyk(2020)]{DucuaraSkrzypczyk2020}
+A.~F.~Ducuara and P.~Skrzypczyk,
+\emph{Operational Interpretation of Weight-Based Resource Quantifiers in Convex Quantum Resource Theories},
+Physical Review Letters \textbf{125}, 110401 (2020),
+\href{https://doi.org/10.1103/PhysRevLett.125.110401}{doi:10.1103/PhysRevLett.125.110401}.
+
+\bibitem[Raux et~al.(2026)]{Raux2026}
+P.~Raux, A.~M.~Maier, and U.~Seifert,
+\emph{Lower bounds on entropy production from dynamical correlation functions},
+\href{https://arxiv.org/abs/2608.03619}{arXiv:2608.03619} (2026).
+
+
+\bibitem{ChazottesGiardinaRedig2005} J.-R.~Chazottes, C.~Giardina and F.~Redig, Relative entropy and waiting times for continuous-time Markov processes, \href{https://arxiv.org/abs/math/0512386v1}{arXiv:math/0512386v1} (2005).
+\bibitem{Mitter1991} S.~K.~Mitter, Markov Random Fields, Stochastic Quantization and Image Analysis, in R.~Spigler (ed.), \emph{Applied and Industrial Mathematics}, Mathematics and Its Applications \textbf{56}, 101--109 (Kluwer, 1991), \href{https://doi.org/10.1007/978-94-009-1908-2_9}{doi:10.1007/978-94-009-1908-2\_9}.
+\bibitem{Tu2008} Y.~Tu, The nonequilibrium mechanism for ultrasensitivity in a biological switch: Sensing by Maxwell's demons, \emph{Proc. Natl. Acad. Sci. USA} \textbf{105}, 11737--11741 (2008), \href{https://doi.org/10.1073/pnas.0804641105}{doi:10.1073/pnas.0804641105}.
+\bibitem{Dharmadhikari1963} S.~W.~Dharmadhikari, Sufficient Conditions for a Stationary Process to be a Function of a Finite Markov Chain, \emph{Ann. Math. Statist.} \textbf{34}, 1033--1041 (1963), \href{https://doi.org/10.1214/aoms/1177704026}{doi:10.1214/aoms/1177704026}.
+\bibitem{Heller1965} A.~Heller, On Stochastic Processes Derived From Markov Chains, \emph{Ann. Math. Statist.} \textbf{36}, 1286--1291 (1965), \href{https://doi.org/10.1214/aoms/1177700000}{doi:10.1214/aoms/1177700000}.
+\bibitem{Klein1978} A.~Klein, A generalization of Markov processes, \emph{Ann. Probab.} \textbf{6}, 128--132 (1978), \href{https://doi.org/10.1214/aop/1176995616}{doi:10.1214/aop/1176995616}.
+\bibitem[Arveson(1986)]{Arveson1986} W.~Arveson, Markov operators and OS-positive processes, \emph{J. Funct. Anal.} \textbf{66}, 173--234 (1986), \href{https://doi.org/10.1016/0022-1236(86)90071-6}{doi:10.1016/0022-1236(86)90071-6}.
+\bibitem{JorgensenNeebOlafsson2016} P.~E.~T.~Jorgensen, K.-H.~Neeb and G.~\'Olafsson, Reflection Positive Stochastic Processes Indexed by Lie Groups, \emph{SIGMA} \textbf{12}, 058 (2016), \href{https://doi.org/10.3842/SIGMA.2016.058}{doi:10.3842/SIGMA.2016.058}.
+\bibitem[Grussler and Damm(2012)]{GrusslerDamm2012} C.~Grussler and T.~Damm, A symmetry approach for balanced truncation of positive linear systems, in \emph{51st IEEE Conference on Decision and Control}, 4308--4313 (2012), \href{https://doi.org/10.1109/CDC.2012.6426442}{doi:10.1109/CDC.2012.6426442}.
+\bibitem{WagnerTimmer2000} M.~Wagner and J.~Timmer, The Effects of Non-Identifiability on Testing for Detailed Balance in Aggregated Markov Models for Ion-Channel Gating, \emph{Biophys. J.} \textbf{79}, 2918--2924 (2000), \href{https://doi.org/10.1016/S0006-3495(00)76529-5}{doi:10.1016/S0006-3495(00)76529-5}.
+\bibitem{Chen2011} Y.~Chen, On the reversibility of the observed process of three-state hidden Markov model, \href{https://arxiv.org/abs/1101.5482v1}{arXiv:1101.5482v1} (2011).
+\bibitem[Wu and Jia(2025)]{WuJia2025} B.~Wu and C.~Jia, Parameter Inference and Nonequilibrium Identification for Markov Networks Based on Coarse-Grained Observations, \emph{Phys. Rev. Lett.} \textbf{134}, 087103 (2025), \href{https://doi.org/10.1103/PhysRevLett.134.087103}{doi:10.1103/PhysRevLett.134.087103}. The explicit binary rotation cited here is in Appendix~A of the author preprint \href{https://arxiv.org/abs/2406.19586v2}{arXiv:2406.19586v2}.
+\bibitem[Siekmann(2026)]{Siekmann2026} I.~Siekmann, Modelling ion channels with a view towards identifiability, \emph{Bull. Math. Biol.} \textbf{88}, 2 (2026), \href{https://doi.org/10.1007/s11538-025-01558-3}{doi:10.1007/s11538-025-01558-3}.
+\bibitem{Gu2026} J.~Gu, Excursion-Resolved Thermodynamic Inference without Observing Reverse Transitions, \href{https://arxiv.org/abs/2609.39205v2}{arXiv:2609.39205v2} (2026).
+\bibitem{Biddle2026} J.~W.~Biddle, A method for calculating entropy production without knowing transition rates or dwell times, \href{https://arxiv.org/abs/2605.27635}{arXiv:2605.27635} (2026).
+\bibitem{HartichGodec2024} D.~Hartich and A.~Godec, Comment on ``Inferring broken detailed balance in the absence of observable currents'', \emph{Nat. Commun.} \textbf{15}, 8678 (2024), \href{https://doi.org/10.1038/s41467-024-52602-0}{doi:10.1038/s41467-024-52602-0}.
+\bibitem{BiskerReply2024} G.~Bisker, I.~A.~Mart\'inez, J.~M.~Horowitz and J.~M.~R.~Parrondo, Reply to: Comment on ``Inferring broken detailed balance in the absence of observable currents'', \emph{Nat. Commun.} \textbf{15}, 8679 (2024), \href{https://doi.org/10.1038/s41467-024-52603-z}{doi:10.1038/s41467-024-52603-z}.
+
+\bibitem[Fanizza et~al.(2024)]{FanizzaLumbrerasWinter2024} M.~Fanizza, J.~Lumbreras and A.~Winter, \emph{Quantum Theory in Finite Dimension Cannot Explain Every General Process with Finite Memory}, \emph{Commun. Math. Phys.} \textbf{405}, 50 (2024), \href{https://doi.org/10.1007/s00220-023-04913-4}{doi:10.1007/s00220-023-04913-4}.
+
+\bibitem{Esposito2012} M.~Esposito, Stochastic thermodynamics under coarse graining, \emph{Phys. Rev. E} \textbf{85}, 041125 (2012), \href{https://doi.org/10.1103/PhysRevE.85.041125}{doi:10.1103/PhysRevE.85.041125}.
+\bibitem{PolettiniEsposito2017} M.~Polettini and M.~Esposito, Effective thermodynamics for a marginal observer, \emph{Phys. Rev. Lett.} \textbf{119}, 240601 (2017), \href{https://doi.org/10.1103/PhysRevLett.119.240601}{doi:10.1103/PhysRevLett.119.240601}.
+\bibitem{Ehrich2021} J.~Ehrich, Tightest bound on hidden entropy production from partially observed dynamics, \emph{J. Stat. Mech.} \textbf{2021}, 083214 (2021), \href{https://arxiv.org/abs/2105.08803}{arXiv:2105.08803}.
+\bibitem{Martinez2019} I.~A.~Mart\'inez, G.~Bisker, J.~M.~Horowitz and J.~M.~R.~Parrondo, Inferring broken detailed balance in the absence of observable currents, \emph{Nat. Commun.} \textbf{10}, 3542 (2019), \href{https://doi.org/10.1038/s41467-019-11051-w}{doi:10.1038/s41467-019-11051-w}.
+\bibitem{FredkinRice1986} D.~R.~Fredkin and J.~A.~Rice, On aggregated Markov processes, \emph{J. Appl. Probab.} \textbf{23}(1), 208--214 (1986), \href{https://doi.org/10.2307/3214130}{doi:10.2307/3214130}.
+\bibitem{Kienker1989} P.~Kienker, Equivalence of aggregated Markov models of ion-channel gating, \emph{Proc. R. Soc. Lond. B} \textbf{236}, 269--309 (1989), \href{https://doi.org/10.1098/rspb.1989.0024}{doi:10.1098/rspb.1989.0024}.
+\bibitem{Fliess1975} M.~Fliess, S\'eries rationnelles positives et processus stochastiques, \emph{Ann. Inst. H. Poincar\'e Sect. B} \textbf{11}, 1--21 (1975), \href{https://www.numdam.org/item/AIHPB_1975__11_1_1_0/}{Numdam original}.
+
+\bibitem[Aznagulov(2026)]{Aznagulov2026Architecture} M.~Aznagulov, Thermodynamic Realizability of Hidden Markov Processes: Attainment, Observable Certificates, and the Price of Architecture, \href{https://arxiv.org/abs/2609.14623v1}{arXiv:2609.14623v1} (2026).
+
+\bibitem{Combettes2018} P.~L.~Combettes, Monotone operator theory in convex optimization, \emph{Math. Program.} \textbf{170}, 177--206 (2018), \href{https://pcombet.math.ncsu.edu/mp5.pdf}{author manuscript}.
+\bibitem{LevinPeres2017} D.~A.~Levin and Y.~Peres, \emph{Markov Chains and Mixing Times}, second edition (2017), with contributions by E.~L.~Wilmer, \href{https://pages.uoregon.edu/dlevin/MARKOV/markovmixing.pdf}{author-hosted second edition}.
+
+\end{thebibliography}
+
+\appendix
+
+\section{Reflection reconstruction and the low-rank theorem}
+\label{app:rank}
+We prove Theorem~\ref{thm:rank} directly from the observed law.
+The Hilbert-space reconstruction is standard reflection-positive
+structure \citep{Klein1978,JorgensenNeebOlafsson2016}; the details
+below also specify the finite-dimensional and label-compatible
+contract used here.
+
+\subsection{The finite reflected representation}
+Let $\mathcal C$ be the real span of bounded future cylinder
+functions. Reversibility makes \eqref{eq:reflection-form} symmetric;
+reflection positivity makes it a semidefinite form.
+For a supplied $n$-state CTMC, midpoint conditioning writes every
+reflected cylinder matrix as a product through $\mathbb R^n$.
+Consequently the quotient $\mathcal H$ is finite-dimensional,
+of dimension $r\le n$. Write $[f]$ for a class and $v=[1]$.
+Then $\|v\|=1$.
+
+Time translation $U_t f$ satisfies
+$[U_t f,g]_R=[f,U_t g]_R$ by stationarity and reversal.
+This identity shows that a null function remains null after
+translation. Hence $U_t$ descends to a self-adjoint semigroup
+$T_t$ on $\mathcal H$. Stochastic continuity of the supplied finite
+CTMC makes its matrix entries continuous in a cylinder basis, so
+$T_t=e^{tA}$ with $A=A^{\mathsf T}$ and $Av=0$.
+For bounded representatives the entries $[f,U_tg]_R$ are uniformly
+bounded in $t$. In finite dimension this excludes positive
+eigenvalues, giving $A\le0$.
+
+Multiplication by $1_{\{Y_0=a\}}$ is self-adjoint for the reflected
+form and therefore preserves its null space. It descends to an
+orthogonal projection $E_a$. These projections are disjoint and
+sum to the identity. Set $\mathcal H_a=E_a\mathcal H$,
+$v_a=E_av$ and $p_a=\|v_a\|^2>0$.
+For positive time increments, the cylinder probabilities are
+\begin{equation}
+ P(Y_0=a_0,Y_{t_1}=a_1,\ldots,
+   Y_{t_1+\cdots+t_m}=a_m)
+ =v^{\mathsf T}E_{a_0}e^{t_1A}E_{a_1}\cdots
+   e^{t_mA}E_{a_m}v.
+ \label{eq:canonical-cylinder}
+\end{equation}
+This follows by representing the future cylinder as the indicated
+product applied to $v$, and pairing it with $v$.
+Mixing of the supplied finite irreducible CTMC gives
+$[f,U_tg]_R\to\E f\E g$. Thus $e^{tA}\to vv^{\mathsf T}$ and
+$\ker A=\operatorname{span}\{v\}$.
+
+Cylinder indicators are dense in ordinary half-path $L^2(P)$.
+For their differences, Cauchy--Schwarz and reversal give
+$0\le[f,f]_R\le\|f\|_{L^2(P)}^2$.
+Therefore measurable finite-window events have classes in the
+same closed, finite-dimensional quotient. No additional rank
+arises when classifiers are allowed to be measurable rather
+than cylindrical.
+
+\subsection{The conditional-rank dictionary at every sampling interval}
+\label{app:rank-dictionary}
+For $\Delta>0$, let $n_\Delta(a)$ be the rank of the word matrix
+$[P(s\,a\,t)]$ on the $\Delta$ grid, with arbitrary finite past
+and future words, including empty words.
+Reversing the past-word row indexing identifies this matrix
+with the reflected Gram matrix of the $a$-restricted future
+grid-word vectors. Hence its rank is their span dimension.
+
+Let $W_\Delta$ be the span of all full future grid-word vectors
+$E_{a_0}T_\Delta E_{a_1}\cdots T_\Delta E_{a_m}v$.
+It contains $v$, is invariant under every $E_a$, and is invariant
+under $T_\Delta$: prepending an arbitrary current label and
+summing over that label gives the shifted word.
+If $\lambda_1,\ldots,\lambda_q$ are the distinct real eigenvalues
+of $A$, the numbers $e^{\Delta\lambda_j}$ are distinct.
+Real polynomial interpolation therefore expresses every $T_t$
+as a polynomial in $T_\Delta$. Explicitly, the polynomial
+\begin{equation}
+ p_t(z)=\sum_{j=1}^q e^{t\lambda_j}
+     \prod_{\ell\ne j}\frac{z-e^{\Delta\lambda_\ell}}
+                              {e^{\Delta\lambda_j}-e^{\Delta\lambda_\ell}}
+\end{equation}
+satisfies $T_t=p_t(T_\Delta)$.
+Thus $W_\Delta$ is invariant under all $T_t$ and label masks.
+These products from $v$ span every future cylinder vector,
+so $W_\Delta=\mathcal H$.
+Its $a$-restricted word span is $E_aW_\Delta=\mathcal H_a$,
+proving $n_\Delta(a)=\dim\mathcal H_a$ for every $\Delta>0$.
+In particular, at $r\le d+1$, Dharmadhikari's low-conditional-rank
+corollary already gives an ordinary $r$-state discrete-time
+realization of each sampled law. The remaining continuous-time
+detailed-balance obligation is addressed below, rather than by
+choosing unrelated sampled representations or matrix logarithms.
+
+\subsection{Future-event cones and killed semigroups}
+For each label let $C_a$ be the closed conical hull of the vectors
+$x_F=[1_F]$ for future cylinder events contained in $\{Y_0=a\}$.
+These vectors span $\mathcal H_a$, and
+\begin{equation}
+ \langle x_F,x_G\rangle=P(\theta F\cap G)\ge0.
+ \label{eq:acute}
+\end{equation}
+Thus $C_a$ is acute and pointed. It contains $v_a$ and $v_a-x_F$.
+Choose an event-vector basis $x_1,\ldots,x_k$.
+For $\sum_i|c_i|\le1$, each vector
+$v_a+\sum_i c_ix_i$ is a nonnegative combination of
+$v_a$, $x_i$ and $v_a-x_i$: use $v_a+x_i$ for positive
+coefficients and $v_a-x_i$ for negative coefficients.
+Hence $v_a$ is interior to $C_a$.
+Acuteness and an interior ball imply
+$\langle v_a,x\rangle\ge\epsilon\|x\|$ on $C_a$ for some
+$\epsilon>0$: pair $x$ with
+$v_a-\epsilon x/\|x\|\in C_a$.
+
+Put $A_a=E_aAE_a|_{\mathcal H_a}$.
+The products $(E_ae^{tA/n}E_a)^n$ preserve $C_a$, because on
+an event vector they require label $a$ at the prefix grid times,
+followed by the shifted event. They converge on $\mathcal H_a$
+to $e^{tA_a}$. Closure gives invariance of $C_a$; self-adjointness
+gives invariance of its dual $C_a^*$.
+For distinct labels, the short-time event vectors give
+\begin{equation}
+ E_aAv_b=\lim_{t\downarrow0}t^{-1}E_ae^{tA}v_b\in C_a.
+ \label{eq:cross-positive}
+\end{equation}
+
+\subsection{An orthogonal positive realization}
+Since every active label space is nonzero, $r\ge d$.
+If $r=d$, choose its unit vectors $s_a=v_a/\sqrt{p_a}$.
+Equation~\eqref{eq:cross-positive} makes every off-diagonal
+entry of $A$ in this basis nonnegative.
+
+If $r=d+1$, exactly one label space, say $\mathcal H_a$, has
+dimension two. Choose orthonormal coordinates
+$s=v_a/\sqrt{p_a}$ and $u$. Its normalized primal cone slice is
+\begin{equation}
+ C_a\cap\{\langle s,x\rangle=1\}
+   =\{s+yu:\ell\le y\le h\},\qquad
+ \ell<0<h,\quad 1+\ell h\ge0.
+\end{equation}
+Compactness follows from the preceding strict directional bound;
+the endpoint inequality follows from acuteness.
+The dual slice has endpoints
+$L=-1/h<0$ and $U=-1/\ell>0$, with $-LU\ge1$.
+Write $A_a$ in this basis as
+$\left(\begin{smallmatrix}\alpha&\gamma\\\gamma&\delta\end{smallmatrix}\right)$.
+The initial projective derivative under $e^{tA_a}$ is
+\begin{equation}
+ F(y)=\gamma+(\delta-\alpha)y-\gamma y^2.
+\end{equation}
+Dual-cone invariance gives $F(U)\le0$ at its upper endpoint.
+With $k=\sqrt{1+U^2}$ choose orthonormal rows
+\begin{equation}
+ j_-=(Us-u)/k,\qquad j_+=(s+Uu)/k.
+\end{equation}
+Their slopes $-1/U$ and $U$ both belong to $[L,U]$, so both
+are in $C_a^*$. Their transformed internal entry is
+\begin{equation}
+ \langle j_-,A_aj_+\rangle
+ =\frac{U(\alpha-\delta)+\gamma(U^2-1)}{1+U^2}
+ =-\frac{F(U)}{1+U^2}\ge0.
+ \label{eq:rotation-rate}
+\end{equation}
+Equation~\eqref{eq:cross-positive} makes their entries against
+every other unit label vector $s_b$ nonnegative. Entries between
+the other one-dimensional blocks are nonnegative for the same
+reason. No sign restriction on $\gamma$ is required.
+
+Let $J$ be this block-orthogonal change of basis, using the unit
+label vectors on all other blocks. Then
+$B=JAJ^{\mathsf T}$ is symmetric Metzler and $w=Jv>0$.
+In the two-dimensional block the coordinates are
+$\sqrt{p_a}U/k$ and $\sqrt{p_a}/k$.
+With $D_w=\diag(w)$ define
+\begin{equation}
+ Q=D_w^{-1}BD_w,\qquad \pi_i=w_i^2.
+ \label{eq:rank-generator}
+\end{equation}
+Here $Q\one=0$, its off-diagonals are nonnegative, and
+$\pi_iq_{ij}=w_iB_{ij}w_j=\pi_jq_{ji}$.
+Thus $Q$ is a conservative detailed-balance row generator.
+Its graph is connected: each connected component of a symmetric
+Metzler matrix with positive null vector contributes a null
+vector, whereas $\ker B$ is one-dimensional.
+
+The change of basis preserves each label space. If $P_a$ denotes
+the corresponding diagonal label mask, then $P_aJ=JE_a$.
+Conjugating the semigroups in \eqref{eq:rank-generator} gives
+\begin{equation}
+ \pi P_{a_0}e^{t_1Q}P_{a_1}\cdots e^{t_mQ}P_{a_m}\one
+ =v^{\mathsf T}E_{a_0}e^{t_1A}E_{a_1}\cdots e^{t_mA}E_{a_m}v.
+\end{equation}
+These are all the original cylinders, on the original clock.
+Coordinate cylinders determine the finite-alphabet cadlag law.
+Finally any $n$-state CTMC realization factors the reflected
+matrices through $\mathbb R^n$, so $n\ge r$.
+This proves both exact realization and minimality.
+
+\subsection{A nonrenewal example at rank $d+1$}
+Take four states with uniform stationary masses, labels $(a,a,b,c)$,
+and symmetric rates
+$q_{12}=1$, $q_{13}=3$, $q_{14}=1$, $q_{23}=1$,
+$q_{24}=3$, $q_{34}=2$.
+The two distinct probe labels give two independent prediction
+directions; within $a$, $(1,1)$ and $(3,1)$ span its two
+coordinates. Thus $d=3$ and $r=4$.
+The killed $a$-block is
+$\left(\begin{smallmatrix}-5&1\\1&-5\end{smallmatrix}\right)$,
+whose next-exit-to-$b$ probabilities are $(2/3,1/3)$.
+Entry from $b$ gives hidden weights $(3/4,1/4)$, whereas entry
+from $c$ gives $(1/4,3/4)$.
+The probability of leaving $a$ next for $b$ is consequently
+$7/12$ or $5/12$, respectively. Entrance-label dependence is
+compatible with the theorem; binary alternating renewal is
+not assumed.
+
+\section{Joint compression of the binary rank-four profile}
+\label{app:binary-compression}
+We prove Theorem~\ref{thm:binary-compression}. The generator acts
+on column functions. At detailed balance, conditional expectation
+of a future cylinder $f$ given $X_0$ satisfies
+$[f,g]_R=\langle v_f,v_g\rangle_\pi$ by midpoint conditioning.
+Their span contains $\one$ and is invariant under label masks and
+$e^{tQ}$. Finite dimension permits differentiation at zero, so it
+is $Q$-invariant. Conversely, the smallest space with these
+invariances contains every future cylinder vector. Thus that span
+is $V$, and $V$ is isometric to $\mathcal H$; in particular $r=4$.
+
+\paragraph{Features and the complete cross action.}
+Put $\alpha=\pi(a)>0$, $\beta=\pi(b)>0$ and use conditional
+stationary measures $\mu_i=\pi_i/\alpha$ on $a$ and
+$\nu_j=\pi_j/\beta$ on $b$. Choose features $x,y$ supported on
+their respective labels with conditional mean zero and second
+moment one. Each $f\in V$ is uniquely
+$(c_a+ux,c_b+vy)$. Write their extrema as
+$L_x<0<R_x$, $L_y<0<R_y$. Since
+$\E_\mu[(R_x-X)(X-L_x)]=-1-L_xR_x\ge0$, and likewise for $Y$,
+\begin{equation}
+ \begin{gathered}
+ -L_xR_x\ge1,\qquad -L_yR_y\ge1,\\
+ I_x=[-1/R_x,-1/L_x]\subset[L_x,R_x],\qquad
+ I_y=[-1/R_y,-1/L_y]\subset[L_y,R_y].
+ \end{gathered}
+ \label{eq:binary-inner-intervals}
+\end{equation}
+Invariance of $V$ gives the affine total cross rate and destination
+feature moment
+\begin{equation}
+ \begin{aligned}
+ k_a(x_i)&=\sum_{j\in b}q_{ij}=\kappa_0+\kappa_xx_i,\\
+ m_a(x_i)&=\sum_{j\in b}q_{ij}y_j=\kappa_y+\kappa_{xy}x_i,\\
+ H(x,y)&=\kappa_0+\kappa_xx+\kappa_yy+\kappa_{xy}xy.
+ \end{aligned}
+ \label{eq:binary-kernel}
+\end{equation}
+For $C_{ij}=\pi_iq_{ij}=\pi_jq_{ji}$, the four sums
+$\sum_{ij}C_{ij}(1,x_i,y_j,x_iy_j)$ equal
+$\alpha(\kappa_0,\kappa_x,\kappa_y,\kappa_{xy})$.
+The reverse total rate and destination moment are affine in $y$
+by the same invariance. Taking their $\nu$ inner products with
+$1,y$ therefore determines them pointwise:
+\begin{equation}
+ k_b(y)=\frac\alpha\beta(\kappa_0+\kappa_yy),\qquad
+ m_b(y)=\frac\alpha\beta(\kappa_x+\kappa_{xy}y).
+ \label{eq:binary-reverse-action}
+\end{equation}
+Irreducibility and the nonempty partition give a cross edge, so
+$\kappa_0>0$. All features are dimensionless; the four coefficients,
+drifts and generator entries have inverse-time units.
+
+\paragraph{Joint selection of the two replacement pairs.}
+Nonnegative original rates give
+$L_yk_a(x_i)\le m_a(x_i)\le R_yk_a(x_i)$.
+The two differences are affine in $x$, hence nonnegative on the
+whole interval between its attained extrema. Consequently
+\begin{equation}
+ H(x,-1/R_y)=\frac{R_yk_a(x)-m_a(x)}{R_y}\ge0,\qquad
+ H(x,-1/L_y)=\frac{m_a(x)-L_yk_a(x)}{-L_y}\ge0.
+ \label{eq:binary-strip-endpoints}
+\end{equation}
+Affinity gives $H\ge0$ on $[L_x,R_x]\times I_y$.
+Applying the reverse destination-mean bounds in
+\eqref{eq:binary-reverse-action} gives $H\ge0$ on
+$I_x\times[L_y,R_y]$. No pointwise escape rate is divided out;
+zero cross rows are allowed.
+
+Bilinear interpolation expresses $H(0,0)=\kappa_0>0$ as a
+strictly positive convex combination of its four outer-corner
+values. Choose an outer corner $(x_*,y_*)$ with positive $H$ and
+replace each feature law by the two points
+$\{x_*,-1/x_*\}$ and $\{y_*,-1/y_*\}$.
+The reciprocal points are endpoints of $I_x,I_y$. Thus the other
+three new product corners lie in the nonnegative strips.
+Naming the points $x_+>0>x_-$ and $y_+>0>y_-$, give them weights
+\begin{equation}
+ \begin{gathered}
+ x_+x_-=-1,\qquad
+ \mu'_+=\frac1{1+x_+^2},\quad
+ \mu'_-=\frac{x_+^2}{1+x_+^2},\\
+ y_+y_-=-1,\qquad
+ \nu'_+=\frac1{1+y_+^2},\quad
+ \nu'_-=\frac{y_+^2}{1+y_+^2}.
+ \end{gathered}
+ \label{eq:binary-replacement-measures}
+\end{equation}
+These positive measures match mass, mean and second moment.
+The retained corner must be selected jointly: independent choices
+of endpoints would not establish its cross-rate sign.
+
+\paragraph{Internal rates and generator intertwining.}
+Let $T_a=Q_{aa}+\diag(k_a(x_i))$ be the conservative internal
+generator on $a$. It is reversible for $\mu$ even if its graph is
+disconnected. Since $(Qx)|_a=h_a(x)$ is affine,
+\begin{equation}
+ T_ax=D_a(x),\qquad D_a(x)=h_a(x)+k_a(x)x,
+ \qquad \E_\mu D_a=0.
+ \label{eq:binary-internal-drift}
+\end{equation}
+This drift has degree at most two, so the replacement measure
+also has $\E_{\mu'}D_a=0$. At a retained original maximum the
+CTMC maximum principle gives $D_a(x_*)\le0$; at a retained
+minimum it gives $D_a(x_*)\ge0$. Positive weights and zero
+mean drift therefore give $D_a(x_+)\le0\le D_a(x_-)$ in either
+case. The rates
+\begin{equation}
+ q'_{a_+,a_-}=-\frac{D_a(x_+)}{x_+-x_-},\qquad
+ q'_{a_-,a_+}=\frac{D_a(x_-)}{x_+-x_-}
+ \label{eq:binary-internal-rates}
+\end{equation}
+are nonnegative, realize the drift and satisfy detailed balance
+for $\mu'$. The identical construction with
+$D_b(y)=h_b(y)+k_b(y)y$, where $(Qy)|_b=h_b(y)$, gives both
+internal $b$ rates. Zero drifts remove an internal edge without
+altering the construction.
+
+Set $\pi'_{a_e}=\alpha\mu'_e$, $\pi'_{b_f}=\beta\nu'_f$ for
+$e,f\in\{+,-\}$, and set the cross rates to
+\begin{equation}
+ q'_{a_e,b_f}=\nu'_fH(x_e,y_f),\qquad
+ q'_{b_f,a_e}=\frac\alpha\beta\mu'_eH(x_e,y_f).
+ \label{eq:binary-cross-rates}
+\end{equation}
+They are nonnegative and have symmetric conductances
+$\alpha\mu'_e\nu'_fH(x_e,y_f)$. Choosing diagonals as minus
+outgoing sums defines a conservative detailed-balance generator
+$Q'$. The first two moments of $\nu'$ give
+$\sum_fq'_{a_e,b_f}=k_a(x_e)$ and
+$\sum_fq'_{a_e,b_f}y_f=m_a(x_e)$; the moments of $\mu'$ give
+both reverse actions in \eqref{eq:binary-reverse-action}.
+
+Let $U$ evaluate $f=(c_a+ux,c_b+vy)$ at the four new points.
+At $a_e$, the action on $Uf$ is
+\begin{align*}
+ (Q'Uf)_{a_e}
+ &=uD_a(x_e)+(c_b-c_a-ux_e)k_a(x_e)+vm_a(x_e)\\
+ &=uh_a(x_e)+(c_b-c_a)k_a(x_e)+vm_a(x_e)
+   =(UQf)_{a_e}.
+\end{align*}
+At $b_f$ the same calculation gives
+$vh_b(y_f)+(c_a-c_b)k_b(y_f)+um_b(y_f)=(UQf)_{b_f}$.
+Thus every row action, including its escape rate, is preserved:
+\begin{equation}
+ Q'U=U(Q|_V).
+ \label{eq:binary-intertwining}
+\end{equation}
+
+\paragraph{Full law, clock and minimality.}
+The two distinct points in each label make $U$ a bijection onto
+all four-state functions. It preserves $\one$ and both label masks.
+Moment matching also gives, for
+$g=(\widetilde c_a+\widetilde ux,\widetilde c_b+\widetilde vy)$,
+\begin{equation}
+ \langle f,g\rangle_\pi
+ =\alpha(c_a\widetilde c_a+u\widetilde u)
+   +\beta(c_b\widetilde c_b+v\widetilde v)
+ =\langle Uf,Ug\rangle_{\pi'}.
+ \label{eq:binary-isometry}
+\end{equation}
+Exponentiating \eqref{eq:binary-intertwining} at the same real
+time and inserting the label masks transports every chronological
+cylinder function. Pairing with $\one$ through
+\eqref{eq:binary-isometry} preserves its stationary probability.
+The finite-alphabet cadlag laws are therefore equal on the
+original physical clock.
+
+Irreducibility of $Q$ gives $\ker(Q|_V)=\operatorname{span}\{\one\}$,
+so the bijective intertwining gives the same kernel for $Q'$.
+The detailed-balance Dirichlet form
+$-\langle f,Q'f\rangle_{\pi'}=\tfrac12\sum_{i,j}
+\pi'_iq'_{ij}(f_i-f_j)^2$ has one kernel dimension per connected
+component. Hence $Q'$ is irreducible, including cases with missing
+internal edges or zero cross corners. The reflected rank is four,
+and midpoint conditioning bounds it by the state count of any
+finite CTMC presentation. Four is therefore minimal.
+
+\section{A common CP hierarchy with no finite equilibrium realization}
+\label{app:allcp}
+We prove Theorem~\ref{thm:allcp} by an explicit rational construction.
+All displayed numerical rates use one fixed inverse-time unit.
+
+\subsection{The core regression and its separating identity}
+Index five points by $i=0,\ldots,4$ and put
+\begin{equation}
+\begin{gathered}
+ p_0=(1,0),\quad p_1=(0,1),\quad p_2=(-1,0),\\
+ p_3=(-3/5,-4/5),\quad p_4=(3/5,-4/5),\qquad
+ \omega=(5,8,5,5,5)/28.
+\end{gathered}
+ \label{eq:polygon-data}
+\end{equation}
+They have weighted mean zero, covariance
+$\Sigma=\diag(17/35,18/35)$, and unit norm.
+Define the directed stationary flows by the following table;
+unlisted entries are zero:
+\begin{center}
+\begin{tabular}{cccccc}
+\toprule
+$(i,j)$&$F_{ij}$&$(i,j)$&$F_{ij}$&$(i,j)$&$F_{ij}$\\
+\midrule
+$(0,1)$&$11/126$&$(0,3)$&$5/126$&$(0,4)$&$5/72$\\
+$(1,3)$&$25/63$&$(1,4)$&$25/63$&$(2,1)$&$11/126$\\
+$(2,3)$&$5/72$&$(2,4)$&$5/126$&$(3,1)$&$13/42$\\
+$(3,2)$&$11/56$&$(4,0)$&$11/56$&$(4,1)$&$13/42$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Direct rational calculation (reproduced by the ancillary checker
+\texttt{anc/check\_certificate.py}) gives
+$\sum_jF_{ij}=\sum_jF_{ji}$ and
+$\sum_jF_{ij}(p_j-p_i)=\omega_i\diag(-1,-5)p_i$.
+For $i\ne j$ set
+\begin{equation}
+ R_{ij}=F_{ij}/\omega_i+\omega_j/10,\qquad
+ R_{ii}=-\sum_{j\ne i}R_{ij}.
+ \label{eq:polygon-R}
+\end{equation}
+The refresh term preserves $\omega$ and makes every off-diagonal
+positive. Thus $R$ is stationary, irreducible and reciprocal, and
+its coordinate drift is $Lp_i$, where
+$L=\diag(-\alpha,-\beta)$,
+$\alpha=11/10$ and $\beta=51/10$.
+
+No symmetric nonnegative conductances $C_{ij}=C_{ji}\ge0$
+can satisfy
+\begin{equation}
+ \sum_{j\ne i}C_{ij}(p_j-p_i)=\omega_iLp_i.
+ \label{eq:forbidden-regression}
+\end{equation}
+Indeed choose
+$y_0=y_1=y_4=0$,
+$y_2=(-35/3,35/3)$ and $y_3=(-21,7)$.
+For unordered pairs let
+$d_{ij}=(y_i-y_j)\mathbin\cdot(p_j-p_i)$.
+All $d_{ij}\le0$; their only nonzero values are
+\begin{equation}
+ d_{02}=-70/3,\quad d_{03}=d_{24}=-28,\quad
+ d_{34}=-126/5.
+\end{equation}
+But $\sum_i\omega_i y_i\mathbin\cdot Lp_i
+=\beta-13\alpha/3=1/3$.
+Multiplying \eqref{eq:forbidden-regression} by $y_i$ and summing
+would give $1/3=\sum_{i<j}C_{ij}d_{ij}\le0$.
+This is an exact separating certificate.
+
+\subsection{Facet probes and the ten-state generator}
+Let $K=\operatorname{conv}\{p_0,\ldots,p_4\}$.
+Its facet functions are
+\begin{align}
+ g_1(x,y)&=2(1-x-y),&g_2(x,y)&=2(1+x-y),\nonumber\\
+ g_3(x,y)&=2+2x+y,&g_4(x,y)&=8/5+2y,\nonumber\\
+ g_5(x,y)&=2-2x+y.
+ \label{eq:polygon-facets}
+\end{align}
+Their simultaneous nonnegativity describes exactly $K$:
+for $0\le y\le1$ it gives $y-1\le x\le1-y$;
+for $-4/5\le y\le0$ it gives
+$-1-y/2\le x\le1+y/2$.
+Write $g_\ell=b_\ell+m_\ell\mathbin\cdot p$, with
+$b=(2,2,2,8/5,2)$.
+The normals sum to zero and span the plane, while
+$\sum_\ell g_\ell=\lambda=48/5$.
+
+Use five core states $a_i$ and five probe states $b_\ell$.
+With $G_{i\ell}=g_\ell(p_i)$ and
+$D_\omega=\diag(\omega)$, $D_b=\diag(b)$, set
+\begin{equation}
+ Q_0=\begin{pmatrix}R-\lambda I_5&G\\
+                  5G^{\mathsf T}D_\omega&-5D_b\end{pmatrix},
+ \qquad
+ \pi_0=(\omega/2,1/10,1/10,1/10,1/10,1/10).
+ \label{eq:polygon-generator}
+\end{equation}
+The core cross-row sums are $\lambda$; the probe cross-row sums
+are $5b_\ell$, by the zero weighted mean of the points.
+Thus $Q_0\one=0$. Its cross stationary flows match pairwise,
+$(\omega_i/2)g_\ell(p_i)=(1/10)5\omega_i g_\ell(p_i)$.
+Together with $\omega R=0$, this proves $\pi_0Q_0=0$.
+Each probe is connected reciprocally to three core states, and
+the core graph is complete. Hence $Q_0$ is irreducible and
+reciprocal. Its core flux difference across $(a_0,a_1)$ is
+$F_{01}/2=11/252$, so it is not detailed balanced.
+Give all core states label $a$ and each probe its distinct label
+$b_\ell$. Let $P$ be this actual stationary observed path law.
+
+\subsection{Self-adjoint observed dynamics and the common CP factor}
+Let $\mathcal W$ consist of functions
+$f(a_i)=c+u\mathbin\cdot p_i$ and $f(b_\ell)=z_\ell$.
+Its dimension is eight; it contains $1$ and is preserved by
+every label mask. The generator action is
+\begin{align}
+ c'&=-\lambda c+\sum_\ell b_\ell z_\ell,\nonumber\\
+ u'&=(L-\lambda I_2)u+\sum_\ell m_\ell z_\ell,\nonumber\\
+ z_\ell'&=5b_\ell c+5m_\ell^{\mathsf T}\Sigma u
+                         -5b_\ell z_\ell.
+ \label{eq:polygon-action}
+\end{align}
+The stationary inner product is
+\begin{equation}
+ \langle f,\widetilde f\rangle_{\pi_0}
+ =\tfrac12c\widetilde c+\tfrac12u^{\mathsf T}\Sigma\widetilde u
+                    +\tfrac1{10}\sum_\ell z_\ell\widetilde z_\ell.
+ \label{eq:polygon-metric}
+\end{equation}
+Equations~\eqref{eq:polygon-action}--\eqref{eq:polygon-metric}
+show that $Q_0|_{\mathcal W}$ is self-adjoint in this actual
+anisotropic metric. Each label mask is self-adjoint there too.
+
+Every conditional future-cylinder vector belongs to $\mathcal W$.
+Conversely, the current probe indicators supply five directions,
+and the limits
+$t^{-1}E_a e^{tQ_0}1_{b_\ell}\to1_a g_\ell$
+supply its three-dimensional core block. Their span is closed in
+finite dimension, so the complete future-vector span is
+$\mathcal W$.
+Reversing a chronological cylinder product takes its adjoint
+on $\mathcal W$ and preserves its scalar expectation between
+copies of $1$. This proves full observed reversibility.
+For future cylinder functionals $F,G$, let
+$f_F(s)=\E[F\mid X_0=s]$. The same restricted-adjoint identity gives
+\begin{equation}
+ \E_P[(\theta F)G]=\langle f_F,f_G\rangle_{\pi_0}.
+ \label{eq:polygon-gram}
+\end{equation}
+It does not identify the actual microscopic conditional past
+vector with $f_F$; $Q_0$ is not globally self-adjoint.
+Cylinder density, conditional-expectation contraction and
+finite-dimensional closure extend \eqref{eq:polygon-gram}
+to bounded measurable half-path functionals.
+For every finite classifier its conditional cell probabilities
+$f_i(s)$ are nonnegative, and therefore
+\begin{equation}
+ M_{ij}=\sum_{s=1}^{10}(\pi_0)_s f_i(s)f_j(s).
+ \label{eq:polygon-commoncp}
+\end{equation}
+The same ten coordinates factor every window and every classifier.
+The positive-definite metric on the full eight-dimensional span
+also proves that the reflected rank is eight.
+
+\subsection{Rigidity of every competing equilibrium realization}
+Suppose a finite stationary detailed-balance row generator
+$\widehat Q$, stationary law $\widehat\pi$ and deterministic labels
+give exactly $P$ on the same clock.
+Retain only positive-mass states; detailed balance forbids
+transitions from those states into zero-mass states.
+Its future-event vectors $\widehat f_F$ have the same reflected
+Gram kernel as \eqref{eq:polygon-gram}.
+Thus $f_F\mapsto\widehat f_F$ extends to a well-defined isometry
+$U:\mathcal W\to L^2(\widehat\pi)$.
+Current-label restrictions and translated future events give
+\begin{equation}
+ U1=1,\quad UE_\ell=\widehat E_\ell U,\quad
+ Ue^{tQ_0}|_{\mathcal W}=e^{t\widehat Q}U,\quad
+ UQ_0|_{\mathcal W}=\widehat Q U.
+ \label{eq:polygon-intertwiner}
+\end{equation}
+The last identity follows by finite-matrix differentiation at zero.
+No state-count bound or product-preserving property of $U$ is assumed.
+
+Let $x,y$ be the core-supported coordinate functions. At a competing
+state $s$ with label $a$ put
+$\xi_s=((Ux)(s),(Uy)(s))$.
+Applying \eqref{eq:polygon-intertwiner} to each probe indicator gives
+\begin{equation}
+ g_\ell(\xi_s)
+ =(\widehat Q1_{b_\ell})(s)
+ =\sum_{t:\widehat h(t)=b_\ell}\widehat q_{st}\ge0.
+\end{equation}
+Hence every $\xi_s\in K$, even with arbitrary probe multiplicities.
+Isometry fixes the conditional core weights
+$\mu_s=2\widehat\pi_s$ and moments:
+\begin{equation}
+ \sum_{s:a}\mu_s=1,\qquad
+ \sum_{s:a}\mu_s\xi_s=0,\qquad
+ \sum_{s:a}\mu_s\xi_s\xi_s^{\mathsf T}=\Sigma.
+\end{equation}
+In particular $\sum\mu_s|\xi_s|^2=1$.
+The polygon lies in the unit disk, and only its five vertices
+have norm one. For a convex combination of distinct unit points,
+$|\sum_i t_ip_i|^2=1-\sum_{i<j}t_it_j|p_i-p_j|^2<1$.
+All $\mu_s>0$, so radius saturation forces each $\xi_s$ to be
+one of the five vertices.
+
+Let $S_i$ be the competing core states at vertex $p_i$, and let
+$\widehat\omega_i=\sum_{s\in S_i}\mu_s$.
+The $xy$ moment gives $\widehat\omega_3=\widehat\omega_4$;
+the $x$ mean gives $\widehat\omega_0=\widehat\omega_2$;
+the $y$ mean gives
+$\widehat\omega_1=(8/5)\widehat\omega_3$.
+Normalization and the $x^2$ moment then give
+$\widehat\omega=\omega$.
+These are inner-product identities; they do not apply $U$ to
+quadratic products or assume that it preserves multiplication.
+
+The facet sum fixes total exit to all probe labels at each core
+state to $\lambda$. The original coordinate drift is
+$(L-\lambda I_2)p_i$; since the coordinates vanish off the core,
+cancelling that loss in \eqref{eq:polygon-intertwiner} gives
+\begin{equation}
+ \sum_{t:a}\widehat q_{st}(\xi_t-p_i)=Lp_i,
+ \qquad s\in S_i.
+\end{equation}
+Define the aggregated conditional stationary conductances
+\begin{equation}
+ C_{ij}=2\sum_{s\in S_i,t\in S_j}
+                       \widehat\pi_s\widehat q_{st},\qquad i\ne j.
+\end{equation}
+They are symmetric and nonnegative by detailed balance.
+Multiplying the drift identity by $2\widehat\pi_s$ and summing
+over $S_i$ gives precisely \eqref{eq:forbidden-regression},
+contradicting its rational separating certificate.
+Transitions within a vertex class contribute zero; vertex
+grouping need not be a Markov lumping.
+The argument excludes every finite detailed-balance realization
+of the complete same-clock law, and completes the proof.
+
+\section{Half-path factorability and symmetric extensions}
+\label{app:extensions}
+In this appendix $W=\mathcal W$ is the observable space of Appendix~\ref{app:allcp}. The extension corollary proves Corollary~\ref{cor:general-extension}.
+
+
+\begin{lemma}[Half-path factorability]
+\label{lem:halfpath-factorability}
+Let $Y$ be a stationary reversible finite-alphabet c\`adl\`ag process.
+On $\mathcal L=L^2(\mathcal F_+,\mathbb P)$, let
+$\mathsf K=E_+\theta|_{\mathcal L}$ be its reflected half-path operator.
+Every matched finite-window partition matrix is classically completely
+positive if and only if $\mathsf K=B^*B$ for an order-preserving bounded
+operator $B:\mathcal L\to L^2(\nu)$.
+\end{lemma}
+
+\begin{proof}
+Let $P_n$ be conditional expectation onto increasing finite coordinate
+fields whose union generates $\mathcal F_+$.  Their atoms $A_i$ of
+positive probability $p_i$ give the positive orthonormal basis
+$e_i=\mathbf1_{A_i}/\sqrt{p_i}$.  In this basis the matrix of
+$P_n\mathsf K P_n$ is
+\[
+ C_{ij}=\frac{\mathbb P(\theta A_i\cap A_j)}{\sqrt{p_i p_j}}.
+\]
+Complete positivity is preserved by this positive diagonal rescaling.
+Writing $C=Z^{\mathsf T}Z$ with $Z\ge0$ gives
+$P_n\mathsf K P_n=\sum_\ell h_\ell\otimes h_\ell$, where
+$h_\ell=\sum_i Z_{\ell i}e_i\ge0$.
+The compressions converge strongly to $\mathsf K$ and have norm at most
+one, hence also converge in the $\sigma$-weak topology.  Arveson's
+closed-cone characterization of factorability then applies
+\citep[Theorem~1.2.7]{Arveson1986}.
+
+Conversely, if $\mathsf K=B^*B$, put $z_i=B\mathbf1_{A_i}\ge0$.
+The tested matrix is $M_{ij}=\int z_i z_j\,d\nu$.  Normalize by
+$w=\sum_i z_i$: on $\{w>0\}$, the vector $(z_i/w)_i$ lies in the
+probability simplex, and $w^2d\nu$ is a probability measure because
+$\langle\mathbf1,\mathsf K\mathbf1\rangle=1$.
+Thus $M$ belongs to the compact convex hull of
+$\{uu^{\mathsf T}:u\ge0,\ \sum_i u_i=1\}$.
+A finite-dimensional convex decomposition supplies a finite nonnegative
+Gram factor.
+\end{proof}
+
+\begin{lemma}[Finite-valued reversible reduction]
+\label{lem:finite-valued-reversible-reduction}
+Let $(T_t)_{t\ge0}$ be a self-adjoint Markov contraction semigroup
+on $L^2(\mu)$, with $\mu$ a probability measure.
+Let $V$ be a finite-dimensional real invariant subspace containing
+$\mathbf1$ and invariant under every deterministic label multiplier.
+Assume continuity of $T_t|_V$ at zero, and write $T_t|_V=e^{tA_V}$.
+Suppose that its functions are constant on a finite measurable partition.
+Then the observed law has an exact finite detailed-balance CTMC
+realization at the same clock.
+\end{lemma}
+
+\begin{proof}
+Remove null classes, and merge classes with identical joint values of a
+basis $h=(h_1,\ldots,h_k)$ of $V$.  Write these distinct value vectors as
+$v_i$ and their positive masses as $\mu_i$.
+The finite-dimensional restriction gives
+$(T_t h-h)/t\to A_Vh$ in $L^2$ for every $h\in V$.
+For $i\ne j$, set
+\[
+ c_{ij}(t)=\frac{\langle\mathbf1_{S_i},T_t\mathbf1_{S_j}\rangle}{t}.
+\]
+These quantities are symmetric and nonnegative.  Since $T_t\mathbf1=\mathbf1$,
+an exact expansion gives
+\[
+ E_t:=\sum_{\ell=1}^k
+       \frac{\langle h_\ell,(I-T_t)h_\ell\rangle}{t}
+ =\frac12\sum_{i\ne j}c_{ij}(t)|v_i-v_j|^2
+ \longrightarrow-\sum_\ell\langle h_\ell,A_Vh_\ell\rangle.
+\]
+If there is only one class, the law is constant and its one-state
+realization is immediate.  Otherwise the minimum separation between
+the $v_i$ is positive.  The boundedness of $E_t$ therefore bounds every
+$c_{ij}(t)$.  A common subsequence $t_n\downarrow0$ yields finite,
+symmetric, nonnegative limits $c_{ij}$.
+Moreover,
+\[
+ \sum_{j\ne i}c_{ij}(t)(v_j-v_i)
+ =\int_{S_i}\frac{T_t h-h}{t}\,d\mu
+ \longrightarrow\int_{S_i}A_Vh\,d\mu.
+\]
+Define $q_{ij}=c_{ij}/\mu_i$ for $i\ne j$ and choose the diagonal for
+zero row sums.  Then $Q$ is a finite conservative row generator and
+$\mu_iq_{ij}=\mu_jq_{ji}$.  Since $A_Vh\in V$ is class-constant,
+the last identity says $Qh=A_Vh$ on each class.
+Consequently $e^{tQ}$ and $T_t$ agree on $V$.
+The labels are constant on the classes, and label-mask invariance keeps
+all chronological cylinder products starting from $\mathbf1$ in $V$.
+Their stationary probabilities therefore agree in both realizations.
+This proves equality of the full observed law.
+
+The partition indicators were used only as $L^2$ test functions;
+no generator-domain condition on them, hidden finite jump rate, or
+strong lumpability was required.
+\end{proof}
+
+\begin{corollary}[Exclusion of arbitrary-state equilibrium extensions]
+\label{cor:arbitrary-state-equilibrium-exclusion}
+The rational ten-state, six-label construction has no exact realization
+as an instantaneous deterministic Borel observation of a stationary
+two-sided ordinary symmetric Markov process on any standard Borel state
+space at the same continuous clock.
+\end{corollary}
+
+\begin{proof}
+Suppose such a realization exists.  Its conditional future vectors and
+those of the original model have the same reflected Gram kernel.
+Their correspondence therefore gives an isometry $U$ from the original
+eight-dimensional observable space $W$ into $L^2(\mu)$.
+Its transition operators $T_t$ are self-adjoint Markov contractions.
+The isometry preserves $\mathbf1$, intertwines the label masks, and satisfies
+\[
+ T_tU=Ue^{tQ_0}|_W.
+\]
+Thus $V=U(W)$ is an invariant finite-dimensional space with the explicit
+analytic restriction $T_t|_V=e^{tA_V}$, where
+$A_V=U(Q_0|_W)U^{-1}$.  On the core label $a$, set $\xi=(Ux,Uy)$.
+For each probe label $b_\ell$, positivity of the transition semigroup gives
+\[
+ \mathbf1_a A_V\mathbf1_{b_\ell}
+ =\lim_{t\downarrow0}\frac{\mathbf1_aT_t\mathbf1_{b_\ell}}t
+ =\mathbf1_a g_\ell(\xi)\ge0
+ \qquad\text{in }L^2.
+\]
+Hence $\xi$ lies almost surely in the polygon defined by the five probe
+inequalities.  Isometry fixes its conditional mean to zero and its
+conditional covariance to
+$\operatorname{diag}(17/35,18/35)$, so
+$\mathbb E[|\xi|^2\mid a]=1$.
+The polygon is contained in the unit disk and meets its boundary only
+at the five specified vertices.  Saturation therefore forces $\xi$ to
+take those vertex values almost surely; the moments fix their positive
+conditional weights to $(5,8,5,5,5)/28$.
+Off the core label, $Ux=Uy=0$, and each probe is distinguished by its
+label indicator.  Consequently every function in $U(W)$ is constant on
+the resulting ten-class measurable partition.
+Lemma~\ref{lem:finite-valued-reversible-reduction} supplies an exact
+finite detailed-balance CTMC realization, contradicting the rational
+symmetric-conductance obstruction of the construction.
+\end{proof}
+
+\begin{remark}
+The construction has the explicit order-preserving factor
+$Bf(s)=\mathbb E[f(Y_{[0,\infty)})\mid X_0=s]$ into $L^2(\pi_0)$, and
+$\mathsf K=B^*B$.  Its obstruction is therefore distinct from the
+nonfactorability mechanism used by Arveson.
+The corollary does not by itself imply a positive entropy-production
+infimum; the separate closure argument in Appendix~\ref{app:closure}
+establishes that stronger conclusion for this law.
+\end{remark}
+
+\section{An explicit finite-observation separation certificate}
+\label{app:closure}
+We prove Theorem~\ref{thm:closure} for the unchanged generator
+\eqref{eq:polygon-generator}. A rational polynomial in its known
+generator defines a finite-lag prediction action. Mismatch with
+that action is measured by observed residuals; it is never assumed
+away. No competing generator is differentiated, reconstructed by a
+logarithm or subject to a rate bound.
+
+\subsection{Rational features and a finite-lag observable action}
+Fix
+\begin{equation}
+\begin{gathered}
+h=10^{-3},\qquad t=10^{-7},\qquad \rho=0,\qquad N=12,\\
+\beta_t=\frac{25}{2352t}+\frac{25}{32},\qquad
+a_t=\frac{275}{9408t}+\frac{225}{256},\\
+C_\delta=63843,\qquad
+C_G=\left(\frac{23}h+36\right)a_t
+       +\left(12+\frac{12}h\right)\beta_t,\qquad
+C_R=\frac{491}{48h}+\frac{12960}{h^2}.
+\end{gathered}
+\label{eq:certificate-parameters}
+\end{equation}
+For a future observed record, set $e=1_{\{Y_0=a\}}$,
+$e_\ell=1_{\{Y_0=b_\ell\}}$ and
+\begin{equation}
+ \begin{gathered}
+ F_\ell=\frac{1_{\{Y_0=a,Y_t=b_\ell\}}}{t},\qquad
+ F_x=\frac{F_2-F_1}{4},\qquad
+ F_y=e-\frac{F_1+F_2}{4},\\
+ F_{r,\ell}=F_\ell-b_\ell e-m_{\ell,x}F_x-m_{\ell,y}F_y
+ \quad(\ell=3,4,5).
+ \end{gathered}
+ \label{eq:certificate-features}
+\end{equation}
+Here $b_\ell,m_\ell$ are the fixed facet coefficients in
+\eqref{eq:polygon-facets}, not random probe indicators.
+
+Let $\phi=(e,x_0,y_0,e_1,\ldots,e_5)$ be the ideal target basis,
+where $x_0,y_0$ take the original vertex coordinates on core states
+and vanish on probes. Define $C$ by
+$Q_0\phi_j=\sum_iC_{ij}\phi_i$.
+Equation~\eqref{eq:polygon-action} specifies it explicitly:
+\begin{equation}
+ C=\begin{pmatrix}
+ -\lambda&0&0&b^{\mathsf T}\\
+ 0&-(\lambda+\alpha)&0&m_x^{\mathsf T}\\
+ 0&0&-(\lambda+\beta)&m_y^{\mathsf T}\\
+ 5b&5\Sigma_{xx}m_x&5\Sigma_{yy}m_y&-5\diag(b)
+ \end{pmatrix},\qquad
+ A_h=\sum_{n=0}^{N}\frac{(hC)^n}{n!}.
+ \label{eq:certificate-finite-action}
+\end{equation}
+Here $b=(b_\ell)_{\ell=1}^5$,
+$m_x=(m_{\ell,x})_{\ell=1}^5$ and
+$m_y=(m_{\ell,y})_{\ell=1}^5$ are column vectors.
+The first three basis indices are $e,x,y$, followed by the probes.
+For the corresponding observed basis
+$\mathbf F=(e,F_x,F_y,e_1,\ldots,e_5)$, define
+\begin{equation}
+ F_{Aj}=\sum_i(A_h)_{ij}F_i,\qquad
+ F_{Rj}=\operatorname{shift}_hF_j-F_{Aj}
+ \quad(j=e,x,y),\qquad F_e=e.
+ \label{eq:certificate-euler}
+\end{equation}
+Here the shift reads the same functional starting at time $h$.
+These are finite-action residuals, not generator residuals.
+On a core coordinate $\xi=(x,y)$ let
+$A_j(\xi)=(A_h)_{ej}+(A_h)_{xj}x+(A_h)_{yj}y$ and put
+\begin{equation}
+ H_h(\xi)=(A_x(\xi),A_y(\xi))-\xi A_e(\xi)
+          =c_h+B_h\xi-\xi(k_h\cdot\xi).
+ \label{eq:certificate-lag-drift}
+\end{equation}
+Thus $B_h$ is the core coordinate coefficient block minus
+$(A_h)_{ee}I$ and $k_h=((A_h)_{xe},(A_h)_{ye})$.
+For $w_i=y_i$ set $z_i=w_i\cdot H_h(p_i)$.
+The rational polynomial $q_h=d_0+d_1x+d_2y+d_3x^2+d_4xy$
+is specified by
+\begin{equation}
+\begin{gathered}
+ d_0=\frac{25}{72}(z_3+z_4)+\frac59z_1-\frac18(z_0+z_2),
+ \qquad d_1=\frac{z_0-z_2}{2},\\
+ d_2=z_1-d_0,\qquad d_3=\frac{z_0+z_2}{2}-d_0,\qquad
+ d_4=\frac54d_1+\frac{25}{24}(z_3-z_4).
+\end{gathered}
+ \label{eq:certificate-interpolant}
+\end{equation}
+This is the inverse vertex-evaluation rule, so $q_h(p_i)=z_i$.
+Its constant term is core restricted. With reflection $\theta$
+read outward from the midpoint, define
+\begin{align}
+ G_3&=F_{r,3}+\frac{147}{5}te,\qquad
+ G_5=F_{r,5}+\frac{147}{5}te,\nonumber\\
+ G_4&=F_{r,4}+\frac{842}{25}te-2tF_y,\qquad
+ G_{\mathrm{obs}}=\sum_{\ell=3}^5(\theta G_\ell)G_\ell.
+ \label{eq:certificate-signed-facets}
+\end{align}
+\begin{align}
+ q_{\mathrm{obs}}&=d_0e+d_1F_x+d_2F_y
+       +d_3(\theta F_x)F_x+d_4(\theta F_x)F_y,\nonumber\\
+ \delta_{\mathrm{obs}}&=e-(\theta F_x)F_x-(\theta F_y)F_y,\qquad
+ R_{\mathrm{obs}}=\sum_{j=e,x,y}(\theta F_{Rj})F_{Rj},\nonumber\\
+ L_{\mathrm{obs}}&=\frac{q_{\mathrm{obs}}}{h}
+       -C_\delta\delta_{\mathrm{obs}}-C_GG_{\mathrm{obs}}
+       -C_RR_{\mathrm{obs}}.
+ \label{eq:certificate-score}
+\end{align}
+Only times $-h-t,-h,-t,0,t,h,h+t$ are used. Translation by
+$h+t$ gives the seven-time tuple in Theorem~\ref{thm:closure}.
+Every coefficient is rational.
+
+\subsection{The universal equilibrium inequality}
+Here $\E_{\mathrm{core}}$ denotes an unnormalized core expectation.
+Take any stationary finite detailed-balance competitor, with no
+rate, dimension or topology restriction. Write $\xi=(x,y)$ for
+its conditional coordinate features at the hidden midpoint,
+zero off the core, and $f_\ell,r_\ell$ for its conditional probe
+and facet residual features. Let $T_h$ be its genuine semigroup
+and $\bar\phi=\E[\mathbf F\mid X_0]$. Retain the actual residuals
+\begin{equation}
+ R_j=T_h\bar\phi_j-\sum_i(A_h)_{ij}\bar\phi_i
+             \quad(j=e,x,y).
+ \label{eq:certificate-competitor-residual}
+\end{equation}
+As before,
+$g_1(\xi)=f_1\ge0$, $g_2(\xi)=f_2\ge0$, and
+$g_\ell(\xi)=f_\ell-r_\ell\ge-r_\ell$ for $\ell=3,4,5$.
+Set $\eta_f=\max(0,r_3,r_4,r_5)$ and
+$a=1+5\eta_f/8$. Every facet intercept is at least $8/5$,
+so $z=\xi/a\in K$. Choose a nearest vertex $v(\xi)$ with
+a fixed tie rule, and set $v=0$ off the core. Since all vertices have unit norm, this
+maximizes $z\cdot p_i$. A barycentric representation of $z$
+gives $\max_i z\cdot p_i\ge|z|^2$. Consequently
+\begin{equation}
+ |\xi-v|^2\le1-|\xi|^2+
+                  \frac54\eta_f+\frac{25}{32}\eta_f^2.
+ \label{eq:certificate-rounding-pointwise}
+\end{equation}
+Indeed the left side is at most
+$1+a^2|z|^2-2a|z|^2
+=1-|\xi|^2+2a(a-1)|z|^2$, and $|z|\le1$.
+
+A first-moment estimate is sharper here. For any distinct unit vertices
+with minimum distance $d_*$ and any $z$ in their convex hull, take
+independent barycentric vertices $P_1,P_2$ with mean $z$. Then
+\[
+ 1-|z|^2=\tfrac12\E|P_1-P_2|^2
+ \ge\tfrac{d_*}2\E|P_1-P_2|
+ \ge\tfrac{d_*}2\E|P_1-z|
+ \ge\tfrac{d_*}2\operatorname{dist}(z,V).
+\]
+The middle inequality is conditional Jensen; the coefficient $2/d_*$
+is attained by two vertices at their midpoint. Here $d_*^2=4/5$, so
+choose $\kappa=9/4\ge\sqrt5$ before rescaling $z$. It follows that
+\[
+ |\xi-v|\le\kappa(1-|\xi|^2)
+                  +\frac{55}{16}\eta_f+\frac{225}{256}\eta_f^2.
+\]
+Indeed $|\xi-v|\le(a-1)|z|+\kappa(1-|z|^2)$ and
+$1-|z|^2=1-|\xi|^2+(a^2-1)|z|^2$. Only the combined right side
+is required to be nonnegative.
+
+Let $\gamma_\ell=\E[G_\ell\mid X_0]$. On the core these are
+$r_\ell+c_\ell$, where
+$c_3=c_5=147t/5$ and $c_4=t(842/25-2y)$.
+Nonnegativity of $f_1,f_2$ gives
+$y=1-(f_1+f_2)/4\le1$, so
+$c_4\ge792t/25>c_{\min}:=147t/5$.
+For every real $r$ and $c\ge c_{\min}>0$,
+\[
+ r_+\le\frac{(r+c)^2}{4c_{\min}},\qquad
+ r_+^2\le(r+c)^2.
+\]
+These inequalities follow from $(r-c)^2\ge0$ when $r>0$;
+both left sides vanish when $r\le0$. Thus, with
+\begin{equation}
+ \delta=\E e-\E|\xi|^2,\quad
+ A_G=\E\sum_{\ell=3}^5\gamma_\ell^2,\quad
+ D^2=\E|\xi-v|^2,\quad U=\E|\xi-v|,\quad
+ \mathcal R=\E\sum_{j=e,x,y}R_j^2,
+ \label{eq:certificate-moments}
+\end{equation}
+averaging \eqref{eq:certificate-rounding-pointwise} gives
+\begin{equation}
+ D^2\le S:=\delta+\beta_t A_G,\qquad
+ U\le\frac94\delta+a_t A_G.
+ \label{eq:certificate-rounding}
+\end{equation}
+Here $S\ge0$ even when $\delta<0$. Detailed balance and
+conditional independence identify $\delta$, $A_G$ and $\mathcal R$,
+and hence $S$, with their reflected observed expressions;
+$D^2$ remains a realization-dependent rounding error. The $R_j$ remain the
+competitor's actual finite-action residuals in
+\eqref{eq:certificate-competitor-residual}.
+
+We record two stability estimates. Strong monotonicity and its
+regularization are classical
+\citep[author manuscript, pp.~1--2]{Combettes2018}.
+The certificate below instead uses the first moment and only weak
+monotonicity; no global field extension is required.
+
+\begin{lemma}[Strongly monotone dual-field stability]
+\label{lem:strict-rounding}
+Let $V=\{p_1,\ldots,p_N\}\subset\mathbb R^d$ consist of distinct
+vertices, $N\ge2$. Let $w_1,\ldots,w_N\in\mathbb R^d$ satisfy
+\[
+ A_{ij}:=(w_i-w_j)\cdot(p_i-p_j)>0\qquad(i\ne j),
+ \qquad
+ K:=\max_{i<j}\frac{|w_i-w_j|^2}{4A_{ij}}.
+\]
+Suppose $(e_0,\xi_0)$ and $(e_h,\xi_h)$ have an exchange-symmetric
+joint law, $e\in\{0,1\}$, and $\xi=0$ on $e=0$. On $e=1$, choose
+$v(\xi)\in V$ using one fixed measurable rule; set $v=0$ otherwise.
+Write $u=\xi-v$ and $D^2=\E|u|^2<\infty$. The field is tagged by
+the sector: $w(e,v)=w_i$ if $e=1,v=p_i$, and zero if $e=0$.
+Then
+\begin{equation}
+ \E[w(e_0,v_0)\cdot(\xi_h-\xi_0e_h)]\le2KD^2.
+ \label{eq:strict-rounding-exchange}
+\end{equation}
+If the pair consists of functions of a stationary finite reversible
+continuous-time Markov chain at times $0,h$, the stronger bound is
+\begin{equation}
+ \E[w(e_0,v_0)\cdot(\xi_h-\xi_0e_h)]\le KD^2.
+ \label{eq:strict-rounding-continuous}
+\end{equation}
+\end{lemma}
+\begin{proof}
+The integrand vanishes outside the core-core sector $e_0=e_h=1$.
+Exchange symmetry writes its expectation as
+\[
+ \frac12\E_{\mathrm{core,core}}
+ [(w(v_0)-w(v_h))\cdot(\xi_h-\xi_0)].
+\]
+For a distinct rounded pair $p_i,p_j$, its integrand is at most
+\[
+ -\frac{A_{ij}}2+\frac{|w_i-w_j|}{2}|u_h-u_0|
+ \le\frac{|w_i-w_j|^2}{8A_{ij}}|u_h-u_0|^2
+ \le\frac K2|u_h-u_0|^2.
+\]
+The equal-vertex term is zero. Identical marginals give
+$\E|u_h-u_0|^2\le4D^2$, proving
+\eqref{eq:strict-rounding-exchange}. For a reversible continuous-time semigroup, $T_h=T_{h/2}^2$
+with $T_{h/2}$ self-adjoint, so $T_h$ is positive semidefinite
+on $L^2(\pi)$ \citep[Lemma~12.2 and Section~20.1]{LevinPeres2017}. Thus
+$\langle f,T_hf\rangle_\pi\ge0$. Hence
+\[
+ \E|u_h-u_0|^2
+ =2D^2-2\sum_{j=1}^d\langle u_j,T_hu_j\rangle_\pi
+ \le2D^2.
+\]
+Restricting this nonnegative squared increment to the core-core sector
+only decreases its expectation. This proves
+\eqref{eq:strict-rounding-continuous}, including reducible models.
+\end{proof}
+
+For the same exchange-symmetric pair, nonnegative $A_{ij}$ suffice for
+the first-moment bound
+\begin{equation}
+ W_h:=\E[w(e_0,v_0)\cdot(\xi_h-\xi_0e_h)]
+ \le M\E|u|,\qquad M=\max_{i,j}|w_i-w_j|.
+ \label{eq:weak-first-moment-work}
+\end{equation}
+Indeed symmetrization gives the integrand
+$-A_{ij}/2-(w_i-w_j)\cdot(u_0-u_h)/2$. Discard its nonpositive
+first term and use $\E|u_h-u_0|\le2\E|u|$.
+This estimate requires neither strict coercivity nor continuous-time
+semigroup positivity.
+
+\begin{corollary}[An observed finite-lag transition penalty]
+\label{cor:observed-transition-penalty}
+In the continuous-time setting of Lemma~\ref{lem:strict-rounding},
+suppose $|p_i|=1$ and
+$A_{ij}\ge\rho|p_i-p_j|^2$ for some $\rho>0$.
+Let $S\ge D^2$ and set
+\[
+ \Psi_h=\langle\xi,(I-T_h)\xi\rangle_\pi,
+ \qquad p_h=\Pp(e_0=1,e_h=0),\qquad
+ \Lambda_h(S)=\pos{\pos{\sqrt{\Psi_h}-\sqrt S}^{2}-p_h}.
+\]
+For $0\le\vartheta<1$, the work in
+\eqref{eq:strict-rounding-continuous} satisfies
+\begin{equation}
+ \E[w(e_0,v_0)\cdot(\xi_h-\xi_0e_h)]
+ \le\frac{KS}{1-\vartheta}-\vartheta\rho\Lambda_h(S).
+ \label{eq:observed-transition-penalty}
+\end{equation}
+For every $b>0$ it also satisfies the affine bound
+\begin{equation}
+ \E[w(e_0,v_0)\cdot(\xi_h-\xi_0e_h)]
+ \le-\vartheta\rho\left(\frac{\Psi_h}{1+b}-p_h\right)
+ +\left(\frac K{1-\vartheta}+\frac{\vartheta\rho}{b}\right)S.
+ \label{eq:observed-transition-affine}
+\end{equation}
+For conditional features of the observed probes used here, $\Psi_h$,
+$p_h$ and the certified $S$ are determined by the existing seven-time law.
+\end{corollary}
+\begin{proof}
+Retaining a fraction $\vartheta$ of the negative term in the completed
+square of Lemma~\ref{lem:strict-rounding} gives
+\[
+ W_h\le-\frac\vartheta2G_h+\frac{KD^2}{1-\vartheta},\qquad
+ G_h=\E_{\mathrm{core,core}} A_{v_0,v_h}.
+\]
+Put $E_v=\langle v,(I-T_h)v\rangle_\pi$.
+The unit vertex norms and stationarity give
+\[
+ 2(E_v-p_h)=\E_{\mathrm{core,core}}|v_h-v_0|^2\ge0,
+ \qquad G_h\ge2\rho(E_v-p_h).
+\]
+The seminorm induced by $I-T_h$ obeys the triangle inequality.
+Since $0\le I-T_h\le I$, the error $u=\xi-v$ has energy at most
+$D^2\le S$. Thus
+$\sqrt{E_v}\ge\pos{\sqrt{\Psi_h}-\sqrt S}$, proving
+\eqref{eq:observed-transition-penalty}.
+Alternatively, Young's inequality gives
+$\Psi_h\le(1+b)E_v+(1+1/b)S$ and proves
+\eqref{eq:observed-transition-affine}.
+Finally, reflection and midpoint conditioning identify
+\[
+ \Psi_h=\sum_{j=x,y}\E[(\theta F_j)F_j
+                   -(\theta F_j)(\operatorname{shift}_hF_j)],
+ \qquad p_h=\Pp(Y_0=a,Y_h\ne a).
+\]
+These expressions use a subset of the existing observation times.
+The work $W_h$ remains an internal rounded-feature term; a strengthened
+bounded score still requires the interpolation and residual estimates.
+\end{proof}
+
+For the fixed weak field $w_i=y_i$, all $A_{ij}\ge0$ and
+$M^2\le490<23^2$. Write
+$H_h(\xi)=c_h+B_h\xi-\xi(k_h\cdot\xi)$ and
+$M_q=\left(\begin{smallmatrix}d_3&d_4/2\\d_4/2&0\end{smallmatrix}\right)$.
+For $\xi=p_i+u$ define
+\[
+ \ell_i=\nabla q_h(p_i)-B_h^{\mathsf T}w_i
+       +(w_i\cdot p_i)k_h+(k_h\cdot p_i)w_i,\qquad
+ M_i=M_q+\frac{w_i k_h^{\mathsf T}+k_h w_i^{\mathsf T}}2.
+\]
+Interpolation gives the exact cancellation
+\[
+ q_h(\xi)-w_i\cdot H_h(\xi)
+       =\ell_i\cdot u+u^{\mathsf T}M_i u.
+\]
+The displayed rational action and interpolant yield
+\begin{equation}
+\begin{gathered}
+ \max_i|\ell_i|^2<(36h)^2,\qquad
+ \max_i\lambda_{\max}(M_i)<12h,\\
+ \max_i|w_i|^2<491,\qquad
+ \max_i\bigl(|w_i|^2+(w_i\cdot p_i)^2\bigr)<540,\\
+ \sum_i|(A_h)_{ij}|\le2\ (j=e,x,y),\qquad
+ \sum_{r=0}^4|d_r|\le60h.
+\end{gathered}
+ \label{eq:certificate-coefficient-bounds}
+\end{equation}
+The eigenvalue bound follows from rational Gershgorin upper
+bounds. Expanding the residual pairing at $p_i$ bounds it by
+$\sqrt{540}\sqrt{\mathcal R}+\sqrt{491}D\sqrt{\mathcal R}$.
+Use $\sqrt{491}D\sqrt{\mathcal R}
+\le12D^2+(491/48)\mathcal R$. The residual identity is
+\begin{equation}
+ T_h\xi-\xi T_he=H_h(\xi)+R_{(x,y)}-\xi R_e
+       \quad\hbox{on the core},
+ \label{eq:certificate-probe-cancellation}
+\end{equation}
+Combining it with \eqref{eq:weak-first-moment-work} gives
+\begin{equation}
+ \E_{\mathrm{core}}\frac{q_h(\xi)}h
+ \le\left(\frac{23}h+36\right)U
+       +\left(12+\frac{12}h\right)D^2
+       +\frac{\sqrt{540}}h\sqrt{\mathcal R}
+       +\frac{491}{48h}\mathcal R.
+ \label{eq:certificate-euler-dual}
+\end{equation}
+Substitute both bounds in \eqref{eq:certificate-rounding} with their
+separate $\delta$ and $A_G$ coefficients; $\delta$ need not be nonnegative.
+The remaining completed square is
+\[
+ \frac{\sqrt{540}}h\sqrt{\mathcal R}
+      \le\frac1{96}+\frac{12960}{h^2}\mathcal R.
+\]
+The coefficients in \eqref{eq:certificate-parameters} prove
+\begin{equation}
+ \E_{P'}L_{\mathrm{obs}}\le\frac1{96}
+          \qquad(P'\in\mathcal E_{\mathrm{fin}}).
+ \label{eq:certificate-equilibrium-bound}
+\end{equation}
+There is no square-root rounding budget or inverse-coercivity factor.
+
+\subsection{Fixed-target evaluation and bounded normalization}
+The target generator satisfies $\|Q_0\|_\infty<26$.
+For $s=t,h$ put $P_s=\sum_{n=0}^{12}(sQ_0)^n/n!$ and
+\begin{equation}
+ u_s=\frac{2(26s)^{13}}{13!},\qquad
+ \|e^{sQ_0}-P_s\|_\infty\le u_s.
+ \label{eq:certificate-target-remainder}
+\end{equation}
+The exponential-series bound uses $26s<1/2$ and concerns only
+the fixed target. Build the polynomial conditional coordinates
+$x_i^{\mathrm p},y_i^{\mathrm p}$ from $P_t$ by the same probe
+formula as the observed features. Their coordinate errors are
+at most $e_t=u_t/(2t)$ and their magnitudes are below two.
+Let $\delta^{\mathrm p},q^{\mathrm p},A_G^{\mathrm p}$ denote
+the corresponding rational stationary sums. Then
+\begin{align*}
+ \delta&\le\delta^{\mathrm p}+
+ \sum_{i:a}\pi_i\{2e_t(|x_i^{\mathrm p}|+|y_i^{\mathrm p}|)+2e_t^2\},\\
+ \E_P(q_{\mathrm{obs}}/h)&\ge q^{\mathrm p}/h-
+ \frac1h\sum_{i:a}\pi_i\bigl\{(|d_1|+|d_2|)e_t
+   +|d_3|(2|x_i^{\mathrm p}|e_t+e_t^2)\\
+ &\hspace{6em}+|d_4|[(|x_i^{\mathrm p}|+|y_i^{\mathrm p}|)e_t+e_t^2]\bigr\}.
+\end{align*}
+The errors in the shifted conditional facets are at most
+$(5e_t,(4+2t)e_t,5e_t)$. If $\bar\phi^{\mathrm p}$ is the
+polynomial conditional basis, set
+$R^{\mathrm p}=P_h\bar\phi^{\mathrm p}-\bar\phi^{\mathrm p}A_h$
+in its first three columns. Sup-norm contraction and
+\eqref{eq:certificate-coefficient-bounds} give
+$|R_j-R_j^{\mathrm p}|\le3e_t+2u_h$.
+Bounding each squared component by its rational interval
+endpoint, the fixed parameters give
+\begin{equation}
+\begin{gathered}
+ \E_P(q_{\mathrm{obs}}/h)>0.1134506396,\qquad
+ \delta<1.137856\times10^{-6},\\
+ A_G<5.51524\times10^{-24},\qquad
+ \mathcal R<8.21447\times10^{-17}.
+\end{gathered}
+ \label{eq:certificate-target-moments}
+\end{equation}
+All four bounds are outward-rounded rational endpoints.
+The ancillary file \texttt{anc/check\_certificate.py} reproduces them
+independently: it encloses $e^{sQ_0}$, $s\in\{t,h\}$, by its exact
+degree-$16$ Taylor polynomial plus an entrywise remainder interval,
+propagates outward-rounded rational intervals, and evaluates the four
+moments both through \eqref{eq:polygon-gram} and directly with the
+stationary reverse chain of $Q_0$ for the reflected half. It also
+recomputes \eqref{eq:certificate-coefficient-bounds}, the constants in
+\eqref{eq:certificate-parameters}, and $L_{\mathrm{obs}}$ on all
+$6^7$ words, confirming $|L_{\mathrm{obs}}|\le B$.
+The target restricted-adjoint Gram identity
+\eqref{eq:polygon-gram} identifies these conditional quadratic
+moments with their reflected observable expectations;
+microscopic symmetry of $Q_0$ is not assumed. Substitution yields
+\begin{equation}
+ \E_P L_{\mathrm{obs}}>\frac1{25}.
+ \label{eq:certificate-target-bound}
+\end{equation}
+This target calculation is an interval enclosure of the complete
+finite-lag action, rather than extrapolation of small-$t$ values.
+
+The normalization holds on every word over the six labels. The
+first three observed features have possible values
+\[
+ V_t=\left\{(0,0,0),(1,0,1),
+  \left(1,-\frac1{4t},1-\frac1{4t}\right),
+  \left(1,\frac1{4t},1-\frac1{4t}\right)\right\}.
+\]
+Every entry of the complete observed basis has magnitude at
+most $1/(4t)$, and the diameter of $V_t$ is at most $1/(2t)$.
+Since $\|C\|_1=288/5$, put $r=h\|C\|_1=36/625$; then
+\[
+ \|A_h-I\|_1<\frac r{1-r}=\frac{36}{589}<\frac1{10}.
+\]
+Write $F_R=(\operatorname{shift}_h\mathbf F_{e,x,y}-\mathbf F_{e,x,y})
+-((A_h-I)^{\mathsf T}\mathbf F)_{e,x,y}$. The first difference has
+norm at most $1/(2t)$, and each entry of the second is at most
+$\|A_h-I\|_1/(4t)<1/(40t)$. Thus $\|F_R\|\le11/(20t)$ and, by
+Cauchy--Schwarz, $|R_{\mathrm{obs}}|\le121/(400t^2)$.
+The rescaled unshifted facet residual vector is $z_j-tc$,
+where $c=(3,18/5,3)$ and
+\[
+ z_j\in\{(0,0,0),(3/4,1/2,-1/4),(-1/4,1/2,3/4),
+                   (1,0,0),(0,1,0),(0,0,1)\}.
+\]
+Hence $\|F_r\|\le(1+6t)/t$. The shifts contribute at most
+$93t+1/2$ in Euclidean norm, using $|F_y|\le1/(4t)$.
+Since $t\le10^{-6}$, this gives
+$\|G\|\le(1+7t)/t$ and $|G_{\mathrm{obs}}|\le(1+7t)^2/t^2$.
+Also $|q_{\mathrm{obs}}/h|\le60/t^2$ and
+$|\delta_{\mathrm{obs}}|\le3/t^2$.
+These are pointwise word bounds, independent of any generator.
+Define the rational constants
+\begin{equation}
+\begin{gathered}
+ B=\frac{60+3C_\delta+(1+7t)^2C_G+\frac{121}{400}C_R}{t^2},\qquad
+ W=\frac{L_{\mathrm{obs}}+B}{2B},\\
+ c=\frac12+\frac1{192B},\qquad\eta=\frac{71}{4800B}.
+\end{gathered}
+ \label{eq:certificate-normalization}
+\end{equation}
+They satisfy $0\le W\le1$. The raw gap
+$1/25-1/96=71/2400$ proves the claimed separation, with
+$\eta\simeq1.2398\times10^{-26}$. These constants still
+do not establish practical statistical power.
+
+\subsection{Cylinder separation and entropy production}
+Let $m_0$ index the displayed seven-time tuple, with the current
+value of $t$, in the enumeration of \eqref{eq:cylinder-metric-main}.
+Changing the probe lag also changes this tuple; no comparison of
+its enumeration weight with that of another tuple is required.
+A $[0,1]$ score gap is bounded
+by supremum-event total variation, so
+\begin{equation}
+ \tv(P_{\mathcal T},P'_{\mathcal T})\ge\eta,\qquad
+ D(P,P')\ge2^{-m_0}\eta
+       \quad(P'\in\mathcal E_{\mathrm{fin}}).
+ \label{eq:positive-cylinder-gap}
+\end{equation}
+The metric concerns rational coordinate cylinders, rather than
+uniform path-window total variation.
+
+
+\subsection{Reversibilization and the explicit dissipation floor}
+For any exact compatible finite irreducible reciprocal realization
+$Q,\pi,h$, let $Q^\dagger$ be its stationary reverse and set
+$\overline Q=(Q+Q^\dagger)/2$.
+Stationarity gives $q^\dagger_{ii}=q_{ii}$, so the two generators
+have the same escape rate at every state.
+The comparison $\overline Q$ is irreducible and detailed balanced
+at $\pi$, with unchanged labels and clock.
+For a supported unordered pair write
+$a=\pi_iq_{ij}>0$, $b=\pi_jq_{ji}>0$.
+The stationary path likelihoods have equal initial and holding-time
+factors, giving the exact finite-interval identity
+\begin{equation}
+ \KL(\mathbb P_{Q,[0,T]}\Vert\mathbb P_{\overline Q,[0,T]})
+ =T\sum_{i<j}\left[a\log\frac{2a}{a+b}
+                       +b\log\frac{2b}{a+b}\right].
+ \label{eq:revbar-kl}
+\end{equation}
+This is the usual finite-state path-relative-entropy calculation
+\citep{ChazottesGiardinaRedig2005}, with the holding terms cancelling.
+For $s=a+b$ and $z=(a-b)/s$, the scalar bracket is
+$\frac{s}{2}[(1+z)\log(1+z)+(1-z)\log(1-z)]$.
+It is at most $(a-b)\log(a/b)/4$.
+Indeed the difference after multiplying by $4/s$ is an even
+function vanishing at zero, with derivative for $0\le z<1$
+\begin{equation}
+ \frac{2z}{1-z^2}-\log\frac{1+z}{1-z}\ge0,
+\end{equation}
+because the logarithm is $2\int_0^z(1-u^2)^{-1}du$.
+Consequently
+\begin{equation}
+ \KL(\mathbb P_{Q,[0,T]}\Vert\mathbb P_{\overline Q,[0,T]})
+       \le T\sigma(Q)/4.
+ \label{eq:revbar-kl-bound}
+\end{equation}
+Pinsker and data processing give, for any observed time tuple of
+span $T$,
+\[
+ \tv(P_{\mathcal T},P_{\overline Q,\mathcal T})
+ \le\min\bigl(1,\sqrt{T\sigma(Q)/8}\bigr).
+\]
+The seven-time statistic has span $T=2(h+t)$, so its separation
+from the equilibrium comparison law gives
+$\eta\le\sqrt{T\sigma(Q)/8}$ and hence
+$\sigma(Q)\ge8\eta^2/T$. This is approximately
+$6.1475\times10^{-49}$ in the fixed inverse-time unit.
+The compatible class is nonempty because it contains $Q_0$.
+The positive floor follows from the explicit finite-word separator,
+rather than from exact equilibrium nonexistence alone.
+
+\bigskip
+\subsection{Transfer to smaller lags from observed prediction residuals}
+
+The full finite prediction action also controls how far conditional probe
+coordinates lie outside the polygon. The comparison below uses its fixed
+target metric, without requiring the competing realization to have the
+same Gram matrix or a bounded generator.
+
+\begin{lemma}[Fractional transfer of a finite prediction action]
+\label{lem:fractional-prediction-transfer}
+Let $T$ be a positive self-adjoint contraction on a real Hilbert space
+$\mathcal H$, and let $A$ be a symmetric $m\times m$ matrix with spectrum
+in $[a_*,1]$, where $a_*>0$. For every linear map
+$U:\mathbb R^m\to\mathcal H$ and $0<\alpha\le1$,
+\begin{equation}
+ \|T^\alpha U-UA^\alpha\|_{\mathrm{HS}}
+ \le a_*^{\alpha-1}\|TU-UA\|_{\mathrm{HS}}.
+ \label{eq:fractional-prediction-transfer}
+\end{equation}
+The coefficient is sharp. Neither invariance of the range of $U$ nor
+an isometry assumption on $U$ is required.
+\end{lemma}
+\begin{proof}
+Choose an orthonormal eigenbasis $v_j$ of $A$, with eigenvalues $a_j$.
+For $a\in[a_*,1]$, define
+\[
+ g_a(x)=\frac{x^\alpha-a^\alpha}{x-a}\quad(x\ne a),
+ \qquad g_a(a)=\alpha a^{\alpha-1}.
+\]
+Concavity gives $0\le g_a(x)\le a^{\alpha-1}$ for $0\le x\le1$:
+the largest secant slope at fixed $a$ is its value at $x=0$.
+Spectral calculus therefore gives
+\[
+ (T^\alpha-a_j^\alpha I)Uv_j
+ =g_{a_j}(T)(T-a_jI)Uv_j,
+ \qquad \|g_{a_j}(T)\|\le a_*^{\alpha-1}.
+\]
+Summing the squared column bounds proves
+\eqref{eq:fractional-prediction-transfer}, including $\alpha=1$.
+Taking $T=0$ and $A=a_*I$ gives equality. The same coefficient is
+approached on the centered coordinate of a reversible two-state chain
+with equal stationary masses and jump rate $r$, whose time-$h$
+eigenvalue is $e^{-2rh}$. Thus unrestricted competing rates prevent a
+uniform additional factor proportional to $\alpha$ as $\alpha\downarrow0$.
+This sharpness example concerns the operator inequality, rather than
+compatibility with the fixed target law.
+\end{proof}
+
+To apply the lemma, retain $h=10^{-3}$ and the known $C,A_h$ from
+\eqref{eq:certificate-finite-action}. Its reference Gram matrix and
+symmetric conjugates are
+\[
+ G=\diag(1/2,17/70,18/70,1/10,\ldots,1/10),\qquad
+ B_0=G^{1/2}CG^{-1/2},\qquad A=G^{1/2}A_hG^{-1/2}.
+\]
+The restricted-adjoint identity makes $B_0$ symmetric. Stationarity of
+the target gives $\langle f,Q_0f\rangle_\pi\le0$, so its spectrum lies
+in $[-26,0]$ by $\|Q_0\|_\infty<26$. Consequently $A$ has spectrum in
+$[a_*,1]$, where $a_*=487/500$: for $0\le x\le26h$, the alternating
+polynomial $P_{12}(-x)$ lies between $1-x$ and $1$. Its remainder gives
+\[
+ \|A-e^{hB_0}\|\le u_h,\qquad u_h=\frac{2(26h)^{13}}{13!}.
+\]
+These are bounds on the known target action alone.
+
+Take any finite stationary detailed-balance competitor, allowing arbitrary
+hidden state count, rates, topology and reducibility. Let
+$\mathbf F=(e,F_x,F_y,e_1,\ldots,e_5)$ be bounded observed functionals
+of the times $0,t$, where $e,e_\ell$ are the actual label indicators
+at time zero and $F_x,F_y$ vanish off the core label. The raw features
+in \eqref{eq:certificate-features}, or specified bounded affine
+corrections with the same support, are permitted. Define
+$\bar\phi_j=\E[ F_j\mid X_0]$, and let
+$\Phi:\mathbb R^8\to L^2(\pi)$ have columns $\bar\phi_j$. Set
+\begin{equation}
+ \begin{gathered}
+ U=\Phi G^{-1/2},\qquad
+ R_j=T_h\bar\phi_j-\sum_i(A_h)_{ij}\bar\phi_i
+       \quad(j=e,x,y,e_1,\ldots,e_5),\\
+ \mathcal R_G=\sum_j\frac{\|R_j\|_\pi^2}{G_{jj}},\qquad
+ \mathcal M_G=\sum_j\frac{\|\bar\phi_j\|_\pi^2}{G_{jj}}.
+ \end{gathered}
+ \label{eq:fractional-weighted-residuals}
+\end{equation}
+The norms are thus $\|T_hU-UA\|_{\mathrm{HS}}^2=\mathcal R_G$
+and $\|U\|_{\mathrm{HS}}^2=\mathcal M_G$. All eight columns are used;
+the competitor's actual Gram matrix need not equal $G$.
+
+\begin{proposition}[Observed control of every facet violation]
+\label{prop:fractional-observed-facets}
+For every $0<s\le h$, put
+\begin{equation}
+ Z_s=\frac1{\sqrt{10}}\left[
+ a_*^{s/h-1}\frac{\sqrt{\mathcal R_G}}s
+ +\left(a_*^{s/h-1}\frac{u_h}h+338s\right)
+          \sqrt{\mathcal M_G}\right].
+ \label{eq:fractional-facet-budget}
+\end{equation}
+Write $\xi=(\bar\phi_x,\bar\phi_y)$ and
+$g_\ell(\xi)=b_\ell+m_\ell\cdot\xi$ on the core. Set
+$\eta_f=\max(0,-g_1(\xi),\ldots,-g_5(\xi))$ on the core and zero
+elsewhere. Then
+\begin{equation}
+ \E\eta_f^2\le Z_s^2,\qquad \E\eta_f\le Z_s.
+ \label{eq:fractional-facet-moments}
+\end{equation}
+For the nearest vertex $v(\xi)$ with the earlier tie rule, zero off the
+core, and the signed defect $\delta=\E e-\E|\xi|^2$, it follows that
+\begin{equation}
+ \begin{aligned}
+ \E|\xi-v|&\le\frac94\delta+\frac{55}{16}Z_s
+                                      +\frac{225}{256}Z_s^2,\\
+ \E|\xi-v|^2&\le\delta+\frac54Z_s+\frac{25}{32}Z_s^2.
+ \end{aligned}
+ \label{eq:fractional-rounding-budgets}
+\end{equation}
+The inputs $\mathcal R_G,\mathcal M_G,\delta$ are determined by the
+same seven-time observation law. The parameter $s$ is an analytical
+lag and introduces no further observation time.
+\end{proposition}
+\begin{proof}
+For the reversible continuous-time semigroup,
+$T_s=T_h^{s/h}$ and $T_h$ is a positive self-adjoint contraction.
+Apply Lemma~\ref{lem:fractional-prediction-transfer} with
+$\alpha=s/h$. The commuting matrices $A$ and $e^{hB_0}$ have
+eigenvalues at least $a_*$. The scalar derivative
+$\alpha x^{\alpha-1}$ therefore bounds their power difference by
+$\alpha a_*^{\alpha-1}u_h$. Also
+$\|e^{sB_0}-I-sB_0\|\le338s^2$ by the integral Taylor remainder
+and $B_0\le0$. Hence
+\[
+ \|T_sU-U(I+sB_0)\|_{\mathrm{HS}}
+ \le a_*^{s/h-1}\sqrt{\mathcal R_G}
+ +\left(a_*^{s/h-1}\frac{u_hs}h+338s^2\right)
+       \sqrt{\mathcal M_G}.
+\]
+On the core, the ideal probe column of $\Phi(I+sC)$ is
+$s g_\ell(\xi)$, whereas the genuine transition probability
+$T_s e_\ell$ is nonnegative. Thus its error divided by $s$ bounds
+$[-g_\ell(\xi)]_+$. The five probe entries of $G$ are all $1/10$.
+Their unweighted squared column errors sum to at most one tenth of
+the displayed Hilbert--Schmidt square; this gives
+\eqref{eq:fractional-facet-moments}, with Cauchy--Schwarz for the
+first moment.
+
+Every facet intercept is at least $8/5$, so
+$z=\xi/(1+5\eta_f/8)$ lies in the same polygon. Its vertices have
+unit norm and minimum distance squared $4/5$. The first-moment
+geometry used above, with the rational coefficient $9/4$ chosen
+before radial rescaling, and the barycentric squared-distance bound give
+pointwise on the core
+\[
+ \begin{aligned}
+ |\xi-v|&\le\frac94(1-|\xi|^2)+\frac{55}{16}\eta_f
+                                     +\frac{225}{256}\eta_f^2,\\
+ |\xi-v|^2&\le1-|\xi|^2+\frac54\eta_f+\frac{25}{32}\eta_f^2.
+ \end{aligned}
+\]
+Averaging and using \eqref{eq:fractional-facet-moments} proves
+\eqref{eq:fractional-rounding-budgets}. The complete right sides are
+nonnegative; $\delta$ itself need not be.
+
+Finally, put
+$F_{Rj}=\operatorname{shift}_hF_j-\sum_i(A_h)_{ij}F_i$ for all eight
+columns. Detailed balance and midpoint conditional independence give
+\[
+ \mathcal R_G=\E\sum_j\frac{(\theta F_{Rj})F_{Rj}}{G_{jj}},\qquad
+ \mathcal M_G=\E\sum_j\frac{(\theta F_j)F_j}{G_{jj}}.
+\]
+The analogous reflected coordinate products give $\delta$. The future
+times $0,t,h,h+t$ and their reflections are exactly
+$-h-t,-h,-t,0,t,h,h+t$. The energies $\mathcal R_G,\mathcal M_G$
+are nonnegative on competitors, rather than wordwise nonnegative
+statistics; the defect $\delta$ may be negative.
+\end{proof}
+
+This estimate permits all five facets to be tested after a specified
+coordinate correction. It supplies no improved normalized separation
+margin by itself: its coefficients, target enclosure and arbitrary-word
+range must still be propagated through a bounded score. In particular,
+the preceding numerical certificate is retained.
+
+
+\section{The affinity inequality and its exact scope}
+\label{app:affinity}
+Let $p,q$ be probability vectors with common support. Put
+$H=\sum_i\sqrt{p_iq_i}$ and use weights $r_i=(p_i+q_i)/2$. For
+$u_i=2\sqrt{p_iq_i}/(p_i+q_i)$ define
+\begin{equation}
+ h(u)=\sqrt{1-u^2}\,\artanh\sqrt{1-u^2},\qquad 0<u\le1.
+\end{equation}
+Then $\sum_i r_i u_i=H$ and $J(p,q)=4\sum_i r_i h(u_i)$.
+For $\theta=\sqrt{1-u^2}$,
+\begin{equation}
+ h''(u)=\frac{\theta/(1-\theta^2)-\artanh\theta}{\theta^3}>0,
+\end{equation}
+since the numerator vanishes at zero and has derivative
+$2\theta^2/(1-\theta^2)^2>0$. The endpoint at $u=1$ is handled by continuity.
+Jensen gives $J\ge4h(H)=4\ff(1-H^2)$. The positive power series in
+\eqref{eq:F} proves monotonicity and convexity of $\ff$. For
+$p=((1+r)/2,(1-r)/2)$ and $q$ with its entries exchanged,
+$1-H^2=r^2$ and equality holds. Thus this \emph{probability-pair} inequality is sharp. This does not establish sharpness of the Markov-process inference bound, which includes further data-processing and cone relaxations. If supports differ, the divergence is infinite and the inequality follows by a limiting argument.
+
+\section{Path reversal, support and the factor of two}
+\label{app:path}
+Stationarity gives
+\begin{equation}
+ \sum_{y\ne x}q^\dagger_{xy}
+ =\frac1{\pi_x}\sum_{y\ne x}\pi_yq_{yx}
+ =-q_{xx}.
+\end{equation}
+Thus $Q$ and $Q^\dagger$ have the same escape rates. Their finite-time conditional path laws $\mathsf P_x$ and $\mathsf P_x^\dagger$, both started at $x$, have the same support by reciprocity. The log Radon--Nikodym derivative contains only jump terms,
+\begin{equation}
+ \log\frac{d\mathsf P_x}{d\mathsf P_x^\dagger}
+ =\sum_{\text{jumps }u\to v}\log\frac{q_{uv}}{q^\dagger_{uv}}.
+\end{equation}
+All log ratios on supported edges are finite; finite-state jump counts have finite expectation on bounded intervals. Averaging over $x\sim\pi$ therefore gives
+\begin{align}
+ \sum_x\pi_x\KL(\mathsf P_x\Vert\mathsf P_x^\dagger)
+ &=\tau\sum_{u\ne v}\pi_uq_{uv}
+                       \log\frac{\pi_uq_{uv}}{\pi_vq_{vu}}
+ =\tau\sigma(Q),\\
+ \sum_x\pi_x\KL(\mathsf P_x^\dagger\Vert\mathsf P_x)
+ &=\tau\sigma(Q^\dagger)=\tau\sigma(Q).
+\end{align}
+The two outward half-paths of a stationary two-sided Markov process are conditionally independent given $X_0$; the past half has generator $Q^\dagger$. Applying the same observation/classification channel to the two conditional laws gives $a_x,b_x$ and the final inequality in \eqref{eq:chain}. An event has zero probability under one conditional law exactly when it does under the other, so $H_x>0$. There are finitely many midpoint states, hence $\delta<1$.
+
+The total measured interval is $2\tau$, whereas each one-sided conditional divergence contributes $\tau\sigma$. This explains $2/\tau$ in \eqref{eq:main}; substituting the full window length for $\tau$ without adjusting the coefficient would change the claim.
+
+
+\begin{proposition}[Strictness for finite dissipative chains]
+\label{prop:strictness}
+For every finite chain and finite positive window in Theorem~\ref{thm:main},
+$\sigma(Q)>0$ implies
+$\sigma(Q)>2\ff(\dc(S))/\tau$. Equality holds exactly at equilibrium.
+\end{proposition}
+\begin{proof}
+The affinity argument in Appendix~\ref{app:affinity} applies to mutually
+absolutely continuous probability measures as well as finite vectors.
+For $R=(P+P')/2$ and $U=2\sqrt{pp'}/(p+p')$, it gives
+$J(P,P')=4\E_R h(U)\ge4h(\E_R U)$, with equality only if $U$ is constant.
+Each conditional path pair $\mathsf P_x,\mathsf P_x^\dagger$ has a common
+no-jump atom of equal positive mass $e^{q_{xx}\tau}$; there $U=1$.
+Hence equality forces identical conditional path laws. If $\sigma>0$,
+an edge has nonzero stationary affinity, and the event of exactly that
+jump gives a different likelihood ratio with positive probability for
+its initial midpoint. At least one conditional affinity inequality is
+therefore strict. A common classification channel increases affinity
+by Cauchy--Schwarz. Writing $H_x^{\rm path}$ for the path affinity yields
+\[
+ 2\tau\sigma
+ >4\sum_x\pi_x\ff(1-(H_x^{\rm path})^2)
+ \ge4\ff\!\left(\sum_x\pi_x(1-(H_x^{\rm path})^2)\right)
+ \ge4\ff(\dc(S)).
+\]
+At equilibrium the identical-half Gram representation gives zero deficit.
+\end{proof}
+This is pointwise strictness. It supplies no uniform positive gap over
+varying generators and does not rule out asymptotic sharpness.
+
+\section{Complete positivity: optimization, duality and contraction}
+\label{app:cone}
+For completeness, $\CP_m$ is closed. Normalize each nonzero generator $uu^{\mathsf T}$ by its trace. These normalized generators form a compact set, and their convex hull is compact in the finite-dimensional space of symmetric matrices. A convergent sequence of completely positive matrices has bounded traces, and thus has a limit in the same cone. Equivalently, finite-dimensional Carath\'eodory reduction supplies uniformly bounded numbers of normalized factors.
+
+For fixed $S\ge0$, the feasible set $\{G\in\CP_m:0\le G\le S\}$ is nonempty and compact. A maximizing $G$ must have $G_{ii}=S_{ii}$, since a positive diagonal deficit can be added as a nonnegative coordinate Gram factor. Its total mass cannot exceed one. If the maximum is one, the nonnegative matrix $S-G$ has zero total mass and hence vanishes. This proves $\dc(S)=0\Longleftrightarrow S\in\CP_m$.
+
+Weak duality follows from
+\begin{equation}
+ -\ip W S=-\ip W G-\ip W{S-G}
+ \le\one^{\mathsf T}(S-G)\one.
+\end{equation}
+For the reverse inequality take $0\le t<\dc(S)$ and consider the closed convex set
+\begin{equation}
+ \mathcal C_t=\{G+E:G\in\CP_m,\ E=E^{\mathsf T}\ge0,
+                            \one^{\mathsf T}E\one\le t\}.
+\end{equation}
+It is closed because it is the sum of a closed cone and a compact set. Since $S\notin\mathcal C_t$, strict separation gives a symmetric $W$ with
+$\ip W S<\inf_{C\in\mathcal C_t}\ip W C$. The infimum is finite only if $W$ is copositive. Its value is $t\min(0,\min_{ij}W_{ij})$. Since $S\ge0$, separation is impossible if $W\ge0$ entrywise. Normalize the negative minimum entry to $-1$; then $-\ip W S>t$. Letting $t\uparrow\dc(S)$ proves \eqref{eq:duality}. If $\dc(S)=0$, $W=0$ and weak duality suffice. No strict-positivity assumption on $S$ is used.
+
+Finally, if $G$ is a maximizing minorant and $K\ge0$ has row sums one, then $K^{\mathsf T}GK$ is completely positive, is dominated entrywise by $K^{\mathsf T}SK$, and has the same total mass as $G$. It is a feasible minorant for the coarsened matrix and proves \eqref{eq:contraction}.
+
+\begin{proposition}[Sharp contraction under matched relabeling]
+\label{prop:sharp-channel-contraction}
+Let $S=S^{\mathsf T}\ge0$ have total mass one, and let $K\ge0$ be
+row-stochastic. Define the row affinities and channel coefficient
+\[
+ b_{ij}(K)=\sum_a\sqrt{K_{ia}K_{ja}},\qquad
+ c(K)=1-\min_{i,j}b_{ij}(K)^2.
+\]
+Then
+\begin{equation}
+ \dc(K^{\mathsf T}SK)\le c(K)\dc(S).
+ \label{eq:sharp-channel-contraction}
+\end{equation}
+For at least two input categories this is the exact best multiplier over
+all symmetric nonnegative probability matrices. In particular, pairwise
+overlap of all channel-row supports implies strict contraction whenever
+$\dc(S)>0$.
+\end{proposition}
+\begin{proof}
+For probability vectors $p,q$, let
+$A=(pq^{\mathsf T}+qp^{\mathsf T})/2$ and $v_a=\sqrt{p_aq_a}$.
+AM--GM gives $vv^{\mathsf T}\le A$ entrywise. Every completely positive
+minorant $H\le A$ is positive semidefinite, and hence
+\[
+ \one^{\mathsf T}H\one
+ \le\left(\sum_a\sqrt{H_{aa}}\right)^2
+ \le\left(\sum_a\sqrt{p_aq_a}\right)^2.
+\]
+The rank-one minorant attains this bound.
+
+Now choose an optimal minorant $G\le S$, and put $E=S-G$.
+Diagonal saturation gives $E_{ii}=0$. For rows $i,j$ of $K$, define
+$v^{ij}_a=\sqrt{K_{ia}K_{ja}}$. The completely positive matrix
+\[
+ B=\sum_{i<j}2E_{ij}v^{ij}(v^{ij})^{\mathsf T}
+\]
+is dominated entrywise by $K^{\mathsf T}EK$, by AM--GM.
+Thus $K^{\mathsf T}GK+B$ is a feasible output minorant, and
+\[
+ \dc(K^{\mathsf T}SK)
+ \le\sum_{i<j}2E_{ij}(1-b_{ij}(K)^2)
+ \le c(K)\dc(S).
+\]
+Taking $S=(e_ie_j^{\mathsf T}+e_je_i^{\mathsf T})/2$ for a pair of rows
+with minimum affinity proves sharpness by the pair calculation.
+\end{proof}
+The sharpness domain here is the class of all symmetric nonnegative
+probability matrices. The pure off-diagonal extremizers are not motif
+matrices of the matched finite reciprocal CTMC contract; sharpness within
+that smaller physical class is not asserted.
+
+
+\section{The five-cycle witness}
+\label{app:horn}
+Let $u\ge0$ and normalize $\sum_i u_i=1$. The function
+$\sum_{\{i,j\}\in E(C_5)}u_iu_j$ attains a maximum on the simplex.
+If two nonadjacent coordinates are positive, move their combined mass to the one with the larger weighted neighbor sum. There is no product between these coordinates, so the objective does not decrease and the support shrinks. Repetition leaves a clique. A clique in $C_5$ has at most two vertices, on which the objective is at most $1/4$. This is the classical Motzkin--Straus merging argument \citep{MotzkinStraus1965}.
+Thus $u^{\mathsf T}(J_5-2A_5)u\ge0$. Appending a zero row and column preserves copositivity. Its negative pairing with $M$ is exactly \eqref{eq:score}; the score includes both orientations of every cycle edge.
+
+\section{Self-contained benchmark realization and calibration}
+\label{app:benchmark}
+\subsection{Twenty positive reciprocal channels}
+Use $d=1$, $a=3/5$, $b=1/100$, $c=d/2+b=51/100$ and indices modulo five. Put
+\begin{equation}
+ v_i=e_{i-1}+2e_i+e_{i+1},\qquad u_i=e_i+e_{i+1},\qquad
+ G_0=b\sum_i v_iv_i^{\mathsf T}+\frac{d-6b}{2}\sum_i u_iu_i^{\mathsf T}.
+\end{equation}
+The diagonal, cycle-edge and nonedge entries of $G_0$ are respectively $d,c,b$.
+For every summand $\omega ww^{\mathsf T}$ assign a binary mark $k_j$ on its support: a star center has mark one and its leaves zero; one endpoint of an edge has mark one and the other zero. Let
+\begin{equation}
+ r=\frac{a+\sqrt{a^2-c^2}}{c},\qquad
+ N^{\pm}_{jk}=\frac{\omega}{2}w_jw_k r^{\pm(k_j-k_k)}.
+ \label{eq:channels}
+\end{equation}
+Each matrix is nonnegative rank one with identical row and column support. Their sum over the ten summands and two signs is exactly $R$, because diagonal/nonedge entries are unchanged and edge entries are multiplied by $(r+r^{-1})/2=a/c$.
+
+For a channel $N$, let $s=\sum_{ij}N_{ij}$. Introduce one hidden state of mass $s/\lambda$, entrance flows $N\one$ and exit flows $\one^{\mathsf T}N$. Its exit rate is $\lambda$, and its excursion occurrence matrix is
+$(N\one)(\one^{\mathsf T}N)/s=N$. Visible masses and direct flows are as in \eqref{eq:fixture}. Balance holds at each hidden state and, since $R$ and the direct flows are symmetric, at every visible state. Since $\sum_{ij}R_{ij}=111/10$ and $\lambda=111/5$, hidden mass is $1/2$. Boundary supports coincide and the direct visible graph is connected, proving reciprocity and irreducibility.
+
+\subsection{Why the comparison value is an exact full-law optimum}
+If an observed visible label contains several microscopic states, the boundary indices in the matrix construction below first range over those microscopic states. After forming the completely positive boundary matrix, sum its rows and columns by the observed labels. This nonnegative congruence preserves complete positivity, and Cauchy--Schwarz bounds each aggregated entry by the corresponding observed excursion rate. Grouping the endpoint path measures by those same labels gives the affinity lower bound below. Thus no visible-singleton assumption is used.
+
+The following argument restates the inherited five-cycle theorem \citep{PetkovHidden}, not a new optimum. For an arbitrary compatible finite reciprocal chain, write stationary flows $n_{xy}=\pi_xq_{xy}$, hidden outflows $d_h=\sum_{y\ne h}n_{hy}$, and
+
+
+\begin{equation}
+ Z_{ih}=\sqrt{n_{ih}n_{hi}},\qquad
+ J_{hh}=d_h,\quad J_{hk}=-\sqrt{n_{hk}n_{kh}}\ (h\ne k).
+\end{equation}
+\emph{Positivity needs stationarity.} For any real $u$ the arithmetic--geometric mean inequality gives
+\begin{align}
+ u^{\mathsf T}Ju
+ &\ge\sum_h\left[d_h-\frac12\sum_{k\in H\setminus\{h\}}
+                                  (n_{hk}+n_{kh})\right]u_h^2\\
+ &=\frac12\sum_h\left(\sum_{i\in V}n_{hi}+\sum_{i\in V}n_{ih}\right)u_h^2.
+ \label{eq:Jcoercive}
+\end{align}
+The remainder is a sum over unordered hidden pairs of
+$\tfrac12(\sqrt{n_{hk}}u_h-\sqrt{n_{kh}}u_k)^2+
+ \tfrac12(\sqrt{n_{kh}}u_h-\sqrt{n_{hk}}u_k)^2$.
+Every connected hidden component touches a visible state, so equality forces $u=0$ by propagation along reciprocal edges. Thus $J$ is positive definite and has nonpositive off-diagonal entries. Its inverse square root is entrywise nonnegative, by
+$J^{-1/2}=\pi^{-1/2}\int_0^\infty t^{-1/2}e^{-Jt}\,dt$.
+Consequently $\overline G=ZJ^{-1}Z^{\mathsf T}$ is completely positive.
+
+The Neumann/path expansion of $J^{-1}$ shows that $\overline G_{ij}$ is the sum of geometric means of the stationary rates of a microscopic excursion and its reverse. A path $i,h_1,\ldots,h_k,j$ has occurrence rate
+$n_{ih_1}n_{h_1h_2}\cdots n_{h_kj}/(d_{h_1}\cdots d_{h_k})$;
+its geometric mean with the reverse has exactly the matrix-product factors above. Holding-time factors agree after reversal and integrate to one. Cauchy--Schwarz gives $0\le\overline G_{ij}\le R_{ij}$ for the symmetric target.
+
+The entropy assigned to excursions between two distinct endpoints with equal occurrence rates $a$ is at least $4a h(\overline G_{ij}/a)$, by the affinity argument in Appendix~\ref{app:affinity} applied to their two equal-mass path-rate measures. Summing the path log ratios charges each hidden or boundary edge its stationary entropy contribution; finite mean jump counts and finite edge log ratios justify the summation.
+Copositivity of the Horn matrix gives
+\begin{equation}
+ 2\sum_{\{i,j\}\in E(C_5)}\overline G_{ij}
+ \le\sum_i\overline G_{ii}
+   +2\sum_{\substack{i<j\\\{i,j\}\notin E(C_5)}}\overline G_{ij}
+ \le5d+10b=10c.
+\end{equation}
+Convexity and monotone decrease of $h$ therefore imply
+$\sigma\ge20a h(c/a)$; other path classes and direct visible edges contribute nonnegative terms.
+For the channels \eqref{eq:channels}, every cycle-edge path has absolute log ratio $2\log r$, and all other endpoint classes have ratio one. They attain this lower bound. Substitution gives \eqref{eq:exact}.
+
+\subsection{Observed reversibility and the motif matrix}
+Visible holding-time factors depend only on the visible state occupied. A complete visible-to-visible segment has either a symmetric direct stationary-flow factor or a symmetric excursion factor $f_{ij}(t)$. The stationary density of a concatenated record is their product divided by the visible stationary masses at internal joins, times its visible holding-time factors. Reversing the record preserves these factors. Almost surely, a finite observation window can be enclosed by visible visits on both sides. Integrating the reversible enclosing records over their unobserved portions proves reversibility of the stationary label law on the finite window, including windows beginning in $H$.
+
+For a hidden midpoint within an excursion from $i$ to $j$, let $s,u$ be the backward and forward distances to its endpoints. Its stationary density in $(s,u)$ is
+$f_{ij}(s+u)=\lambda e^{-\lambda(s+u)}R_{ij}$.
+Integration over $0\le s,u\le\tau$ yields the active block $t_\tau R$. Integrating one distance beyond $\tau$ and the other below it gives $q(1-q)/10$ for each active--censored entry. Two censored halves have mass $q^2/2$ at a hidden midpoint and mass $1/2$ at a visible midpoint. This proves \eqref{eq:M} with total mass one.
+
+The eigenvalues of $R$ are
+\begin{equation}
+ \frac{111}{50},\qquad
+ \frac{139-59\sqrt5}{200}\ \text{(twice)},\qquad
+ \frac{139+59\sqrt5}{200}\ \text{(twice)}.
+\end{equation}
+The smaller eigenvalue is positive and exceeds $7/200$.
+The nonconstant active modes of $M$ have these latter eigenvalues multiplied by $t_\tau$. On the span of the censoring coordinate and the normalized constant active vector, the matrix is
+\begin{equation}
+ \begin{pmatrix}(1+q^2)/2&\sqrt5q(1-q)/10\\
+ \sqrt5q(1-q)/10&(1-q)^2/10\end{pmatrix},
+\end{equation}
+whose determinant is $(1-q)^2/20>0$. Thus $M$ is positive definite for every finite $\tau>0$.
+
+To certify the exact deletion deficit, factor the active minorant $t_\tau G_0=UU^{\mathsf T}$ using the nonnegative factors above. Its row sum is $t_\tau\rho_0$ with $\rho_0=51/25$. Write $c_0=q(1-q)/10$, and append to each column of $U$ the top coordinate
+$c_0\one^{\mathsf T}U_{\cdot r}/(t_\tau\rho_0)$. The resulting Gram matrix has the desired cross entries and top diagonal
+$5c_0^2/(t_\tau\rho_0)=(37/68)q^2$.
+The remaining top diagonal is $1/2-3q^2/68>0$, supplied by a coordinate factor.
+This gives a completely positive $G\le M$ agreeing with $M$ except on the cycle edges of the active block. Its deleted mass is $10(a-c)t_\tau=(9/10)t_\tau=v$. The Horn dual value is also $v$, proving $\dc(M)=v$.
+
+\subsection{Window choice and motif noise}
+\begin{figure}[t]
+ \centering\includegraphics[width=.84\linewidth]{window_bounds.pdf}
+ \caption{Finite-window certificates on the exact benchmark. The vertical scale is the certified bound divided by the inherited full-law optimum \eqref{eq:exact}. The observed path-reversal divergence is zero. The nonlinear correction improves the linear certificate but does not make the finite-window bound tight. Curves evaluate analytical expressions; they are not simulation-based guarantees.}
+ \label{fig:window}
+\end{figure}
+The linear bound equals $\frac95(1-e^{-x})^2/x$ for $x=\lambda\tau$.
+Its derivative has the sign of $1+2x-e^x$. That expression starts at zero with positive derivative, is strictly concave and eventually negative, so it has exactly one positive zero. This establishes the stated linear optimizer.
+
+Let $C_\eta=(1-\eta)I+\eta J_5/5$. Since $R\one=(111/50)\one$,
+\begin{equation}
+ C_\eta^{\mathsf T}RC_\eta
+ =(1-\eta)^2R+(2\eta-\eta^2)\frac{111}{250}J_5.
+\end{equation}
+Using $\ip W R=-9/10$ and $\ip W{J_5}=5$ gives \eqref{eq:noise} and \eqref{eq:threshold}. Extending $C_\eta$ by the identity on category zero realizes this as a nonnegative stochastic congruence of the full motif matrix.
+
+\begin{proposition}[Exact deletion under uniform motif noise]
+\label{prop:exact-noise-deletion}
+For the six-category benchmark matrix in \eqref{eq:M}, apply the independent
+matched active-label channel $C_\eta=(1-\eta)I+\eta J_5/5$, leaving category
+zero unchanged. For every $\tau>0$ and $0\le\eta\le1$,
+\begin{equation}
+ \dc(M_\eta)=t_\tau
+ \pos{\frac{78}{25}(1-\eta)^2-\frac{111}{50}}.
+ \label{eq:exact-noise-deletion}
+\end{equation}
+Thus $M_\eta$ is completely positive exactly when
+$\eta\ge1-\sqrt{37/52}$. Below this threshold the Horn witness is optimal
+for the deletion problem.
+\end{proposition}
+\begin{proof}
+Set $z=(1-\eta)^2$, $z_*=37/52$ and $\alpha_0=111/250$.
+The active matrix is $R_z=zR+(1-z)\alpha_0J_5$, with diagonal, edge and
+nonedge entries
+\[
+ d_z=z+(1-z)\alpha_0,\qquad
+ a_z=\frac35z+(1-z)\alpha_0,\qquad
+ b_z=\frac z{100}+(1-z)\alpha_0.
+\]
+Its row sum is $111/50$. The censoring cross entries remain
+$c_0=q(1-q)/10$ and the censoring diagonal remains $(1+q^2)/2$.
+
+If $z\ge z_*$, the star and edge vectors from Appendix~\ref{app:benchmark}
+give the completely positive minorant
+\[
+ G_z=b_z\sum_i v_iv_i^{\mathsf T}
+       +\frac{d_z-6b_z}{2}\sum_i u_iu_i^{\mathsf T}.
+\]
+Indeed $d_z-6b_z\ge37/1300$, and its diagonal and nonedges match $R_z$,
+while its edges are $d_z/2+b_z\le a_z$.
+Its row sum $\rho_z=2d_z+4b_z$ is at least $51/25$.
+Complete a nonnegative Gram factorization of $t_\tau G_z$ with the
+censoring coordinate as in the preceding certificate. The generated
+top diagonal is
+\[
+ \frac{5c_0^2}{t_\tau\rho_z}
+ =\frac{111q^2}{100\rho_z}\le\frac{37q^2}{68},
+\]
+so the remaining coordinate mass is positive. This full minorant deletes
+only active cycle-edge mass, totaling
+$10t_\tau(a_z-d_z/2-b_z)=t_\tau(78z/25-111/50)$.
+The Horn dual has the same value, proving equality.
+
+At $z=z_*$ no mass is deleted, so $R_{z_*}$ is completely positive.
+If $z\le z_*$, the identity
+\[
+ R_z=\frac z{z_*}R_{z_*}
+       +\left(1-\frac z{z_*}\right)\alpha_0J_5
+\]
+proves complete positivity of $R_z$. Its row sum $111/50$ gives a full
+cross completion whose generated top diagonal is $q^2/2$; adding the
+remaining coordinate mass $1/2$ proves $M_\eta\in\CP_6$.
+\end{proof}
+
+
+\subsection{A kinetic baseline and weak-drive comparison}
+\label{sec:catalytic-baseline}
+Consider a four-stage catalytic cycle with clockwise rate $u>0$ and
+counterclockwise rate $w>0$, in inverse-time units. The stages may represent
+free enzyme, ATP-bound enzyme, the post-hydrolysis ADP--phosphate complex,
+and ADP-bound enzyme. This homogeneous model is an idealized kinetic
+subfamily, not a fit to an enzyme. Its cycle affinity is
+$\mathcal A=4\log(u/w)=\beta\Delta\mu$, where
+$\Delta\mu=\mu_{\mathrm{ATP}}-\mu_{\mathrm{ADP}}-\mu_{\mathrm{Pi}}$ is
+chemical work and $\beta=(k_{\mathrm B}T)^{-1}$ is inverse thermal energy;
+suitable state free energies distribute
+the chemical work consistently among the four elementary reactions
+\citep{Seifert2012}. Observe only $h=(0,0,1,1)$, so each label aggregates two
+even microscopic states. With $a=u+w$ and $b=u-w$, stationarity is uniform
+and $\sigma=b\log(u/w)$. The reflection $j\mapsto1-j\pmod4$ preserves $h$
+and conjugates the generator to its stationary reverse. Thus the entire
+observed law is reversible.
+
+Apply the same classifier to each half-window: class $0$ means no visible
+label switch before time $\tau$, and class $1$ means at least one switch.
+Put $c=\sqrt{uw}$ and
+\begin{align}
+ A_\tau&=e^{-a\tau}\left[\cosh(c\tau)+\frac{u}{c}\sinh(c\tau)\right],&
+ B_\tau&=e^{-a\tau}\left[\cosh(c\tau)+\frac{w}{c}\sinh(c\tau)\right],\nonumber\\
+ s_\tau&=\frac{A_\tau+B_\tau}{2},&
+ d_\tau&=\frac{(A_\tau-B_\tau)^2}{4}.
+ \label{eq:catalytic-survival}
+\end{align}
+The matched-classifier matrix and its exact deletion deficit are
+\begin{equation}
+ S_\tau=\begin{pmatrix}
+ A_\tau B_\tau&s_\tau-A_\tau B_\tau\\
+ s_\tau-A_\tau B_\tau&1-2s_\tau+A_\tau B_\tau
+ \end{pmatrix},\qquad
+ \Delta_{\mathrm{cp}}(S_\tau)
+ =2\left[(S_\tau)_{01}-\sqrt{(S_\tau)_{00}(S_\tau)_{11}}\right].
+ \label{eq:catalytic-deficit}
+\end{equation}
+Its determinant is $-d_\tau<0$ whenever $u\ne w$ and $\tau>0$.
+Consequently the finite-window certificate is positive at every such
+window, although observed path irreversibility and correlation-asymmetry
+estimators vanish \citep{Raux2026}.
+
+Binary persistence obstructions already underlie the recent fixed-window
+certificate of \citet{AnonymousHiddenDissipation2026}. At the same window and
+conditional on either visible block, its coordinates are
+$p=1/2$, $a_{\mathrm{EP}}=s_\tau$, and $b_{\mathrm{EP}}=A_\tau B_\tau$.
+Here $I(s,r)$ is the mutual information of the Bernoulli pair with
+matrix $\left(\begin{smallmatrix}r&s-r\\s-r&1-2s+r\end{smallmatrix}\right)$.
+Its one-block certificate is $I(s_\tau,A_\tau B_\tau)/\tau$.
+At fixed $a,\tau$ and $b\to0$, writing
+$s_0=e^{-a\tau/2}$ and
+$\kappa=e^{-2a\tau}\sinh^2(a\tau/2)/a^2$, our certificate is
+\begin{equation}
+ \frac{2}{\tau}\mathcal F(\Delta_{\mathrm{cp}}(S_\tau))
+ =\frac{2\kappa b^2}{\tau s_0(1-s_0)}+O(b^4),
+ \qquad
+ \frac{I(s_\tau,A_\tau B_\tau)}{\tau}
+ =\frac{\kappa^2b^4}{2\tau s_0^2(1-s_0)^2}+O(b^6).
+ \label{eq:catalytic-weak-drive}
+\end{equation}
+Adding the two equal block certificates changes only the latter constant.
+The quadratic order matches $\sigma=2b^2/a+O(b^4)$.
+This is a comparison with that specific certificate: dwell-time variance
+inference also detects this model \citep{SkinnerWaiting2021}.
+Since $\mathcal{CP}_2$ equals the doubly nonnegative cone, this baseline
+does not illustrate the distinction between complete positivity and
+positive semidefiniteness.
+
+
+
+
+\begin{figure}[t]
+ \centering\includegraphics[width=.90\linewidth]{weak_drive.pdf}
+ \caption{Weak driving in the four-stage cycle, with $a\tau=1$ and
+ $\varepsilon=(u-w)/(u+w)$. Both certificates use the same stationary
+ persistence pair and total record duration $2\tau$. The blue curve is
+ $2\ff(\dc(S_\tau))/\tau$; the orange curve is the specified prior
+ one-block persistence certificate $I(s_\tau,A_\tau B_\tau)/\tau$
+ \citep{AnonymousHiddenDissipation2026}. The former has quadratic order,
+ the latter quartic order, as shown by \eqref{eq:catalytic-weak-drive}.
+ Rates are divided by $a$; curves evaluate analytical formulas, not
+ simulations. The comparison does not rank other waiting-time estimators.}
+ \label{fig:weak-drive}
+\end{figure}
+
+The signal also persists in a heterogeneous-rate neighborhood. For the
+reference generator $Q_0$, put $m=\max(s_\tau,1-s_\tau)$ and
+$z=(1-s_\tau,-s_\tau)/m$. The fixed PSD witness $W_0=zz^{\mathsf T}$ has
+score $v_0=d_\tau/m^2$. For any stationary irreducible reciprocal generator
+$Q$ on the same four states, with the same labels and classifier,
+\begin{equation}
+ -\ip{W_0}{S(Q)}\ge v_0-\varepsilon(\sqrt3/a+4\tau),\qquad
+ \varepsilon=\|Q-Q_0\|_\infty,
+ \label{eq:physical-radius}
+\end{equation}
+where the norm is the maximum absolute row sum, including the diagonal.
+Thus $\varepsilon<v_0/(\sqrt3/a+4\tau)$ ensures positive certification
+without homogeneous rates. This sufficient radius does not preserve the
+reference law's exact reversibility; Appendix~\ref{app:catalytic-baseline}
+proves the bound.
+
+\subsection{Calculation for the catalytic-cycle baseline}
+\label{app:catalytic-baseline}
+The row generator is $q_{j,j+1}=u$, $q_{j,j-1}=w$ and
+$q_{jj}=-(u+w)$, with indices modulo four. Uniform stationarity gives
+the entropy formula in Section~\ref{sec:catalytic-baseline}. For a chemical
+interpretation, assign reservoir work
+$(\mu_{\mathrm{ATP}},0,-\mu_{\mathrm{Pi}},-\mu_{\mathrm{ADP}})$ to the four
+clockwise reactions and choose
+$G_{j+1}-G_j=\text{work}_j-\Delta\mu/4$.
+The increments sum to zero, and local detailed balance gives
+$\log(u/w)=\beta\Delta\mu/4$ on every edge. This specifies a consistent
+operating point; varying the affinity while retaining homogeneous rates
+is not asserted to describe titration of one fixed enzyme.
+
+Let $R$ exchange $0$ with $1$ and $2$ with $3$. Then $RQR=Q^{\mathsf T}$,
+$R\pi=\pi$ and $h\circ R=h$. Applying this conjugacy to stationary path
+probabilities proves full observed-law reversibility. This reflection is
+not declared to be physical reversal of a microscopic conformation.
+Within either visible block the killed generator is
+\[
+ T=\begin{pmatrix}-a&u\\w&-a\end{pmatrix},\qquad
+ e^{T\tau}\one=(A_\tau,B_\tau)^{\mathsf T}.
+\]
+The reversed chain interchanges $A_\tau,B_\tau$. Conditional independence
+of the two half-paths at the midpoint therefore gives
+\eqref{eq:catalytic-deficit}; all four probabilities are strictly positive.
+The determinant reduces to $-(A_\tau-B_\tau)^2/4$.
+
+For any positive-entry $2\times2$ matrix
+$S=\left(\begin{smallmatrix}p&q\\q&r\end{smallmatrix}\right)$ with
+$q>\sqrt{pr}$, every feasible completely positive minorant has
+$G_{00}\le p$, $G_{11}\le r$ and $G_{01}\le\sqrt{pr}$.
+The rank-one matrix
+$\left(\begin{smallmatrix}p&\sqrt{pr}\\\sqrt{pr}&r\end{smallmatrix}\right)$
+attains these bounds. Its retained mass gives
+$\Delta_{\mathrm{cp}}(S)=2(q-\sqrt{pr})$.
+The positive-semidefinite dual witness with diagonal entries
+$\sqrt{r/p},\sqrt{p/r}$ and off-diagonal entries $-1$ attains the same value.
+
+At fixed $a$, write $u=(a+b)/2$ and $w=(a-b)/2$. Expansion of
+\eqref{eq:catalytic-survival} gives
+$s_\tau=s_0+O(b^2)$ and $d_\tau=\kappa b^2+O(b^4)$.
+In terms of $s=s_\tau$ and $d=d_\tau$, the four probabilities are
+$(s^2-d,s(1-s)+d,s(1-s)+d,(1-s)^2-d)$.
+Consequently
+\[
+ \Delta_{\mathrm{cp}}=\frac{d}{s(1-s)}+O(d^2),\qquad
+ I(s,s^2-d)=\frac{d^2}{2s^2(1-s)^2}+O(d^3).
+\]
+Using $\mathcal F(v)=v+O(v^2)$ proves
+\eqref{eq:catalytic-weak-drive}. The dwell entrance distribution is
+$(u/a,w/a)$, so $\E T=2/a$, $\E T^2=6/(a^2-uw)$, and
+$\operatorname{CV}^2(T)=1-b^2/[2(a^2-uw)]<1$ for $b\ne0$.
+Thus the established equilibrium variance restriction detects the same
+family; no dominance over optimized waiting-time inference is claimed.
+
+
+
+To prove \eqref{eq:physical-radius}, let
+$\Pi_0=\one\pi_0$ and $Z_0=\int_0^\infty(e^{tQ_0}-\Pi_0)\,dt$.
+Fourier diagonalization of the homogeneous cycle gives
+\[
+ \|e_j^{\mathsf T}e^{tQ_0}-\pi_0\|_1
+ \le\sqrt{2e^{-2at}+e^{-4at}}\le\sqrt3 e^{-at},
+ \qquad \|Z_0\|_\infty\le\sqrt3/a.
+\]
+For $E=Q-Q_0$, stationarity and $Q_0Z_0=\Pi_0-I$ imply
+$\pi-\pi_0=\pi E Z_0$, so
+$\|\pi-\pi_0\|_1\le\sqrt3\varepsilon/a$.
+Couple transitions by their common rates until the first mismatch.
+Its hazard is at most $\sum_{k\ne j}|E_{jk}|\le\varepsilon$.
+On a duration-$2\tau$ record the path-law $\ell^1$ distance is at most
+$\|\pi-\pi_0\|_1+4\tau\varepsilon$.
+Projection to the motif pair cannot increase it. The entries of $W_0$
+have absolute value at most one, and $-\ip{W_0}{S(Q_0)}=d_\tau/m^2$;
+this proves \eqref{eq:physical-radius}. Here $\varepsilon$ has inverse-time
+units and $\sqrt3/a+4\tau$ has time units.
+
+\section{Proof of the copy-switch extension}
+\label{app:lift}
+\subsection{Construction and statement}
+\label{sec:lift}
+The following benchmark extension removes every singleton observed label while preserving a non-CP finite-window certificate. Let $Q,\pi,h$ be the 25-state construction of Appendix~\ref{app:benchmark} and let $D_\mu=\diag(\mu_x)$ with $0<\mu_x\le\bar\mu$. Define a 50-state chain
+\begin{equation}
+ \widetilde Q_\mu=
+ \begin{pmatrix}Q-D_\mu&D_\mu\\D_\mu&Q^\dagger-D_\mu\end{pmatrix},
+ \qquad \widetilde\pi=\tfrac12(\pi,\pi),\qquad
+ \widetilde h(x,+)=\widetilde h(x,-)=h(x).
+ \label{eq:lift}
+\end{equation}
+Every microscopic state is still assigned even physical time-reversal parity.
+
+\begin{theorem}[Reversible coarse records with no singleton label]
+\label{thm:lift}
+The chain \eqref{eq:lift} is finite, irreducible and reciprocal. Its observed stationary process is exactly reversible and
+$\sigma(\widetilde Q_\mu)=\sigma(Q)$. None of its six observed labels is a singleton. The projection $(x,\pm)\mapsto x$ is not strongly lumpable when $Q\ne Q^\dagger$.
+
+Let $M_\mu$ be its motif matrix for the same first-visible-hit rule,
+with output zero at a visible midpoint. Put
+\begin{equation}
+ \beta_h(\tau)=\frac{\lambda}{\lambda+2\mu_h}
+       (1-e^{-(\lambda+2\mu_h)\tau}),\qquad h\in H.
+ \label{eq:beta-lift}
+\end{equation}
+For every finite positive switching vector and every $\tau>0$, the complete
+matrix $M_\mu$ is positive definite and the witness is exactly
+\begin{equation}
+ v_\mu=\E Z_\mu=\frac3{37}\sum_{h\in H}\pi_h\beta_h(\tau)^2>0.
+ \label{eq:liftcertificate}
+\end{equation}
+Thus $\sigma(\widetilde Q_\mu)\ge2\ff(v_\mu)/\tau>0$ without a
+small-switching assumption. If the hidden switching rates satisfy
+$\mu_h\le\bar\mu$, then $v_\mu\ge3\beta_{\bar\mu}(\tau)^2/74$, where
+$\beta_{\bar\mu}$ is \eqref{eq:beta-lift} with $\mu_h$ replaced by $\bar\mu$.
+At $\tau=5/111$ and $\bar\mu=10^{-3}$ the resulting uniform linear
+certificate is $0.71918335149$ in the chosen inverse-time unit.
+\end{theorem}
+
+The verification below is constructive. Switching the two copies conjugates the generator to its stationary reverse while preserving the observed labels. It is not a physical time-reversal operation in the all-even model. The nonlumpability assertion rules out interpreting the example merely as an independent, thermodynamically irrelevant duplication of each base state. It does not claim that every conceivable observable regenerative event has been eliminated.
+
+\subsection{Verification}
+Both $Q$ and $Q^\dagger$ preserve $\pi$, and each switch has equal stationary flow in both directions, so \eqref{eq:lift} preserves $\widetilde\pi$ and has reciprocal support. Positive switches join two irreducible layers. Within-layer entropy contributions are $\sigma(Q)/2$ and $\sigma(Q^\dagger)/2$; switches add zero. This proves entropy preservation.
+
+Let $S_\pm$ be the permutation interchanging the copies. Direct calculation gives
+\begin{equation}
+ \widetilde Q_\mu^\dagger=S_\pm\widetilde Q_\mu S_\pm,
+ \qquad\widetilde h\circ S_\pm=\widetilde h,
+ \qquad\widetilde\pi\circ S_\pm=\widetilde\pi.
+\end{equation}
+Therefore the reversed observed path law equals the original one. The microscopic physical parity remains the identity; interpreting $S_\pm$ as a physical odd-variable reversal would be a different model class.
+The rates from $(x,+)$ and $(x,-)$ to the block $\{(y,+),(y,-)\}$ are $q_{xy}$ and $q^\dagger_{xy}$ for $y\ne x$. These differ somewhere because $\sigma(Q)>0$. Hence the projection onto the base microscopic states is not strongly lumpable.
+
+For the twenty-channel benchmark, every hidden state $h$ has exit rate
+$\lambda$ and no base hidden-to-hidden transitions. Write $s_h$ for its
+total stationary entrance (equivalently exit) flow, so its base stationary
+mass is $\pi_h=s_h/\lambda$. Let $p_h$ and $q_h$ be its forward and reversed
+visible-exit distributions, respectively, and put
+\[
+ c_h=\frac{p_h+q_h}{2},\qquad d_h=\frac{p_h-q_h}{2},\qquad
+ \alpha_\tau=1-e^{-\lambda\tau},\qquad
+ \beta_h(\tau)=\frac{\lambda}{\lambda+2\mu_h}
+                  (1-e^{-(\lambda+2\mu_h)\tau}).
+\]
+The classifier returns zero at a visible midpoint. At a hidden midpoint
+it reports the first visible label hit within $\tau$, returning zero if
+none is hit. For this classifier, all switching rates at visible base
+states are irrelevant to the motif matrix. For every finite nonnegative
+hidden switching vector,
+\begin{align}
+ M_\mu-M_0
+ &=0\oplus\sum_{h\in H}\pi_h
+       (\alpha_\tau^2-\beta_h(\tau)^2)d_hd_h^{\mathsf T}\succeq0,
+ \label{eq:lift-exact-psd}\\
+ \mathbb E Z_\mu
+ &=\frac3{37}\sum_{h\in H}\pi_h\beta_h(\tau)^2>0.
+ \label{eq:lift-exact-score}
+\end{align}
+Thus the complete six-category motif matrix remains positive definite,
+and the Horn witness remains strictly positive, for every finite choice
+of switching rates and every $\tau>0$. Positive switching rates still
+ensure irreducibility of the full lifted chain. If $\mu_h\le\bar\mu$ for
+all hidden states, then
+\[
+ \mathbb E Z_\mu\ge\frac3{74}
+ \left[\frac{\lambda}{\lambda+2\bar\mu}
+                  (1-e^{-(\lambda+2\bar\mu)\tau})\right]^2.
+\]
+At $\tau=1/\lambda=5/111$ and $\bar\mu=10^{-3}$, the resulting uniform
+linear certificate is
+\[
+ \sigma(\widetilde Q_\mu)\ge\frac95
+ \left[\frac{\lambda}{\lambda+2\bar\mu}
+                  (1-e^{-(1+2\bar\mu/\lambda)})\right]^2
+ \simeq0.71918335149.
+\]
+The decimal evaluates a proved expression. It does not give the exact
+dissipation inferred from this motif matrix.
+
+\begin{proof}
+Until its first visible hit, the two copies of a base hidden state have
+killed generator
+\[
+ \begin{pmatrix}-\lambda-\mu_h&\mu_h\\
+                 \mu_h&-\lambda-\mu_h\end{pmatrix}.
+\]
+Its symmetric and antisymmetric modes decay at rates $\lambda$ and
+$\lambda+2\mu_h$. Integration of the visible exit probabilities gives
+the active-class conditional future vectors
+$\alpha_\tau c_h+\beta_h d_h$ and
+$\alpha_\tau c_h-\beta_h d_h$. The conditional past interchanges them.
+Both censoring probabilities are $e^{-\lambda\tau}$.
+Conditional independence of the two halves and stationary copy weights
+$\pi_h/2$ therefore give the active contribution
+\[
+ \pi_h\left(\alpha_\tau^2c_hc_h^{\mathsf T}
+                    -\beta_h^2d_hd_h^{\mathsf T}\right).
+\]
+All entries involving category zero remain unchanged. At zero switching
+$\beta_h=\alpha_\tau$, proving \eqref{eq:lift-exact-psd}. Since
+$0<\beta_h\le\alpha_\tau$, the difference is positive semidefinite.
+
+For $r=(20+\sqrt{111})/17$, write $u=(r-1)/(r+1)$; then $u^2=3/37$.
+Up to cyclic position and the tilt sign, star channels have
+$c_h=(1/4,1/2,1/4)$ and $d_h=u(1/4,-1/2,1/4)$; edge channels have
+$c_h=(1/2,1/2)$ and $d_h=u(-1/2,1/2)$.
+For the Horn matrix $W=J_5-2A_5$, direct multiplication gives
+$c_h^{\mathsf T}Wc_h=0$ and $d_h^{\mathsf T}Wd_h=3/37$ in both cases.
+Pairing the preceding active contribution with $-W$ proves
+\eqref{eq:lift-exact-score}. Finally $\sum_h\pi_h=1/2$, and
+$\beta_h=\int_0^\tau\lambda e^{-(\lambda+2\mu_h)t}\,dt$ decreases with
+$\mu_h$, yielding the uniform bound. Positive definiteness follows
+from that of $M_0$ and \eqref{eq:lift-exact-psd}.
+\end{proof}
+
+% Scope: the PSD formula depends on the isolated common-exit channel
+% architecture; it is not asserted for arbitrary switched generators.
+% As hidden rates tend to infinity, the score may approach zero.
+
+
+\section{Confidence, dependence and contamination}
+\begin{figure}[t]
+ \centering\includegraphics[width=.84\linewidth]{iid_power.pdf}
+ \caption{Power of the exact conditional-binomial equilibrium test at nominal level $0.05$, for independent stationary snippets of the noiseless benchmark. Values are numerical evaluations of the finite binomial sum in \eqref{eq:power}, not Monte Carlo results. Dependence, nonstationary starts and learned selection rules would change the observation contract.}
+ \label{fig:power}
+\end{figure}
+\label{app:stats}
+\subsection{Detection power and dependence assumptions}
+For the noiseless benchmark at the linear-optimal window, $N\sim\operatorname{Bin}(n,s)$ with $s=(111/10)t_\tau$, and $K\mid N\sim\operatorname{Bin}(N,20/37)$. The finite-sum power calculation \eqref{eq:power} below evaluates the test without trajectory simulation. It gives the independent-snippet detection scales plotted in Figure~\ref{fig:power}; these are not single-trajectory acquisition guarantees. At $n=10{,}000$,
+the level-$0.05$ test has power $0.992671$, whereas the probability that
+the $95\%$ bound in \eqref{eq:binomialconfidence} is positive is $0.983216$.
+The latter allocates level $\alpha/2$ to the conditional-sign endpoint.
+At the same sample size, relabeling rates $0.10$ and $0.15$ reduce test
+power to $0.395692$ and $0.065699$, respectively. Population tolerance
+therefore does not imply a fixed finite-data cost.
+
+
+
+For a single stationary trajectory, suppose an externally justified bound
+\begin{equation}
+ \sup_x\|P_g(x,\cdot)-\pi\|_{\tv}\le b(g)
+ \label{eq:mix}
+\end{equation}
+is available. Use $n$ nonoverlapping snippets of length $2\tau$, separated by gaps of length $g$. The product-law coupling proved below implies that \eqref{eq:iid} has failure probability at most $\alpha+(n-1)b(g)$. Thus a target failure probability $\alpha_0$ is obtained by using $\alpha=\alpha_0-(n-1)b(g)>0$ in the radius. This is conditional on \eqref{eq:mix}; an empirical autocorrelation time is not silently substituted for it. The total deterministic observation span is $2n\tau+(n-1)g$.
+
+For a finite list of $K$ candidates evaluated on independent test snippets, a union bound replaces $\alpha$ by $\alpha/K$; candidate scores may
+reuse the same independent test records. Training on the same trajectory
+adds a first-test separation budget $b(g_0)$, as proved below.
+Arbitrary adaptive choice of classifiers, windows or witness matrices from the test data is not justified by the fixed-rule bound.
+
+\subsection{Coverage and coupling proofs}
+For independent stationary snippets, Hoeffding's bound for variables in $[-1,1]$ is
+$\Pp(\overline Z_n-\E Z\ge r)\le e^{-nr^2/2}$.
+Choosing $r=\sqrt{2\log(1/\alpha)/n}$ and applying the increasing function $\ff$ proves \eqref{eq:iid}. Under equilibrium $\E Z\le0$, equivalently $p_+\le p_-$ for the probabilities of $+1$ and $-1$. Conditional on $N$ nonzero outcomes, their signs are independent Bernoulli with success parameter $p_+/(p_++p_-)\le1/2$. If $N=0$ report $p$-value one. Otherwise the upper binomial tail at one half is conservative by stochastic monotonicity.
+
+Define $L(0,n;\gamma)=0$ and $L(0,0;\gamma)=0$. For $1\le k\le n$, let $L(k,n;\gamma)$ be the unique $\ell\in(0,1)$ solving
+\begin{equation}
+ \sum_{j=k}^{n}\binom{n}{j}\ell^j(1-\ell)^{n-j}=\gamma.
+\end{equation}
+Monotonicity of the binomial upper tail gives
+$\Pp_p\{L(K,n;\gamma)>p\}\le\gamma$ for $K\sim\operatorname{Bin}(n,p)$.
+Let $s=p_++p_-$ and, for $s>0$, $p=p_+/s$. Then $N\sim\operatorname{Bin}(n,s)$ and $K\mid N\sim\operatorname{Bin}(N,p)$. Applying the lower-endpoint guarantee to $s$, and conditionally to $p$, with error $\alpha/2$ each, gives simultaneous lower bounds with probability at least $1-\alpha$. Since $\pos{\E Z}=s\pos{2p-1}$, their product proves \eqref{eq:binomialconfidence}. If $s=0$, all scores vanish and the reported lower bound is zero. These are classical exact-binomial limits; the thermodynamic consequence uses Theorem~\ref{thm:main}.
+
+For explicit power, let $c_\alpha(N)$ be the smallest integer $k$ with
+$\Pp\{\operatorname{Bin}(N,1/2)\ge k\}\le\alpha$, or $N+1$ if no such integer exists. Set $c_\alpha(0)=1$. Under an alternative with active probability $s$ and conditional positive probability $p$, the rejection probability is exactly
+\begin{equation}
+ \operatorname{Power}_n(s,p)
+ =\sum_{N=0}^{n}\binom{n}{N}s^N(1-s)^{n-N}
+       \Pp\{\operatorname{Bin}(N,p)\ge c_\alpha(N)\}.
+ \label{eq:power}
+\end{equation}
+In the benchmark $p=6/(111/10)=20/37$. The finite sum determines the reported numerical power values; those evaluations are distinct from analytical coverage.
+
+For the gapped-trajectory version, the first snippet has the stationary law. Conditional on the entire past up to an earlier snippet's end, the hidden state at the next snippet's start has law $P_g(x,\cdot)$, or a mixture thereof if only observations are conditioned on. Assumption~\eqref{eq:mix} bounds its distance from $\pi$ by $b(g)$. Continuing the path for $2\tau$ and taking its score cannot increase this distance. Iterated maximal coupling, or a telescoping bound on conditional probability kernels, places the joint law of $n$ scores within $(n-1)b(g)$ of the independent stationary product law. Any failure event is therefore bounded by its product-law probability plus this amount. The same event-transfer argument applies to the conditional-binomial
+test and \eqref{eq:binomialconfidence}. If the classifier and window are
+chosen from training data through time $T$, condition on that training
+history and put a gap $g_0$ before the first test snippet. The first
+starting law is then within $b(g_0)$ of stationarity. Iterating the same
+conditional-kernel comparison gives total failure probability at most
+$\alpha+b(g_0)+(n-1)b(g)$. Durations and gaps are fixed after training;
+test-data stopping or unrestricted selection is not covered.
+No assertion is made for overlapping snippets without an additional argument.
+
+An external hidden-state mixing bound can be very conservative. For a
+constant copy-switch rate $\mu$, projection onto the copy coordinate
+implies $b(g)\ge e^{-2\mu g}/2$. A dependence budget $\gamma$ for $n-1$
+gaps then requires $g\ge\log((n-1)/(2\gamma))/(2\mu)$ by this sufficient
+proof method. This is not a lower bound on all observable sampling
+procedures. In general an independent arbitrarily slow equilibrium
+hidden factor can leave the entire observed law unchanged, so the motif
+law cannot determine such a uniform hidden-state mixing budget.
+
+There is also a deterministic robustness statement, distinct from matched relabeling. Suppose the distribution of a measured snippet differs in total variation by at most $\varepsilon$ from the ideal snippet distribution. For any fixed score in $[-1,1]$,
+$\E Z_{\rm ideal}\ge\E Z_{\rm measured}-2\varepsilon$.
+Thus a population dissipation bound is obtained from
+$\pos{\E Z_{\rm measured}-2\varepsilon}$. Independent measured snippets permit the additional Hoeffding subtraction. This requires a justified error bound; it does not infer one from the data. The explicit relabeling result in Section~\ref{sec:example} is stronger when its matched-channel assumptions hold, since it needs no subtraction to remain valid.
+
+\clearpage
+\section{Open-case discussion: binary rank-$(3,2)$ realization, a subclass and an exact criterion}
+This appendix gives supporting results beyond Theorem~\ref{thm:binary-compression}. The universal rank-$(3,2)$ compression question remains open. Its normalization conventions are stated locally.
+
+\subsection{Model and exact open question}
+Let $Q$ be a finite irreducible row CTMC generator, acting on column
+functions, with positive stationary law $\pi$ and ordinary detailed balance.
+Two nonempty labels $A,B$ are instantaneous deterministic functions of
+the state. The chronological future-function space $V$ is the smallest
+real linear space containing $\one$ and invariant under $Q$ and the
+two label masks. The question is whether
+\[
+ \dim V=5,\qquad \dim(\one_A V)=3,\quad\dim(\one_B V)=2
+\]
+always permits an irreducible five-state detailed-balance realization
+with three $A$ states and two $B$ states, preserving every stationary
+observed cylinder at every real time. No bound is imposed on the original
+hidden size, rates or topology. The physical time unit is fixed throughout.
+
+The earlier $(2,2)$ result uses simultaneous reciprocal endpoint
+replacement of two one-dimensional feature intervals. A three-dimensional
+label space contains two nonconstant feature directions, so its geometry
+is different. The results below retain a constructive route and the
+possibility of an exact counterexample to universal compression.
+
+\subsection{A within-hull obstruction in the actual model}
+\begin{lemma}
+The uniform law on $(1,1),(1,-1),(-1,1),(-1,-1)$ cannot be replaced by
+a law on at most three points of $[-1,1]^2$ preserving mass, mean and
+the full second-moment matrix.
+\end{lemma}
+\begin{proof}
+The two second moments are one. Since $1-X^2$ and $1-Y^2$ are
+nonnegative on the square with mean zero, both vanish almost surely.
+The support must therefore lie on the four corners. Mass, the two
+zero means and $\mathbb E[XY]=0$ uniquely force mass $1/4$ at every
+corner. All four are needed.
+\end{proof}
+This refutes only a hull-retaining moment replacement. New realization
+coordinates need not remain inside that hull.
+
+In the six-state physical basis use
+\begin{equation}\label{rank32:eq:Q0}
+ Q_0=\begin{pmatrix}
+ -7&1/2&1/2&0&4&2\\
+ 1/2&-6&0&3/2&4&0\\
+ 1/2&0&-5&5/2&0&2\\
+ 0&3/2&5/2&-4&0&0\\
+ 4&4&0&0&-9&1\\
+ 2&0&2&0&1&-5
+ \end{pmatrix}.
+\end{equation}
+The first four states have label $A$, and the last two label $B$.
+The matrix is symmetric and conservative, with a connected positive-rate
+graph. Hence it is an irreducible reciprocal DB generator with
+$\pi_i=1/6$. Entries have inverse-time units in the declared time unit.
+
+On $A$ put $X=(1,1,-1,-1)$, $Y=(1,-1,1,-1)$ and
+$Z=XY=(1,-1,-1,1)$. Extend $Z$ by zero on $B$, writing the result $z$.
+Then $Q_0z=-8z$. Its orthogonal complement $W$ is reducing for $Q_0$
+and both label masks, contains $\one$, and has label dimensions $(3,2)$.
+It is the complete chronological space: the $B$ part of $Q_0\one_B$ is
+$(-8,-4)$, so both $B$ coordinates are cyclic. Applying $Q_0$ to them
+gives $2(1+X)$ and $1+Y$ on $A$. Along with $\one_A$ these span all
+three $A$ directions. Thus the complete rank is exactly five.
+Conditionally on $A$, the original stationary feature law is the square
+law of the lemma. The hull obstruction therefore occurs in a genuine
+input to the stated CTMC problem.
+
+\subsection{An exact five-state realization outside the old hull}
+Let $P$ have its first three columns supported on $A$, with first four rows
+\[
+ P_A=\frac12\begin{pmatrix}1&1&1\\1&1&-1\\1&-1&1\\1&-1&-1\end{pmatrix},
+\]
+and let its last two columns be the original two $B$ coordinate vectors.
+Then $P^TP=I_5$, $Q_0P=PB_0$, and
+\[
+ B_0=\begin{pmatrix}
+ -3&-2&-1&4&2\\-2&-5&0&4&0\\-1&0&-6&0&2\\
+ 4&4&0&-9&1\\2&0&2&1&-5
+ \end{pmatrix},\qquad
+ v=P^T\one=(2,0,0,1,1)^T.
+\]
+Define the rational block-orthogonal matrix $O=\diag(O_A,O_B)$ by
+\[
+ A_0=\begin{pmatrix}0&-\zeta&y\\\zeta&0&-x\\-y&x&0\end{pmatrix},
+ \quad O_A=(I-A_0)^{-1}(I+A_0),
+\]
+\[
+ O_B=\frac1{1+w^2}\begin{pmatrix}1-w^2&-2w\\2w&1-w^2\end{pmatrix},
+ \qquad(x,y,\zeta,w)=(-5/12,1/5,-3/8,-1/12).
+\]
+The skew symmetry of $A_0$ makes $I-A_0$ invertible and $O_A$
+orthogonal. Exact rational multiplication gives
+\[
+ h=O^Tv=\left(\frac{28598}{19501},\frac{16800}{19501},
+ \frac{20520}{19501},\frac{119}{145},\frac{167}{145}\right)^T>0.
+\]
+Every off-diagonal of $H_0=O^TB_0O$ is positive, with exact minimum
+$2756/2827645$. Every entry is determined by the displayed small rational inputs. Put $D=\diag(h)$ and
+\[
+ Q'_0=D^{-1}H_0D,\qquad \pi'_i=h_i^2/6.
+\]
+Since $H_0h=0$ and $\|h\|^2=6$, this is a conservative irreducible
+row generator with stationary mass $\pi'$ and ordinary detailed balance.
+The first three states have label $A$ and the last two $B$.
+
+For the full-law claim, define $T=D^{-1}O^T$ on reduced coordinates.
+It satisfies
+\begin{equation}\label{rank32:eq:transport}
+ Q'_0T=TB_0,\quad Tv=\one,
+ \quad TE_A=E'_AT,\quad T^T\diag(\pi')T=I_5/6.
+\end{equation}
+Original functions $Pc,Pd$ have stationary pairing $c^Td/6$.
+Equation~\eqref{rank32:eq:transport} transports matrix exponentials and every
+alternating label-mask/semigroup word, including its stationary endpoint
+pairing. Therefore every stationary observed cylinder at arbitrary real
+time increments is identical. Equality of these finite-alphabet cadlag
+path laws follows, with no clock rescaling.
+
+The transformed $A$ features are
+\[
+ X'=\left(-\frac{13200}{14299},\frac{1493}{1200},\frac{164}{171}\right),
+ \qquad
+ Y'=\left(-\frac{1260}{14299},-\frac{59}{35},\frac{13349}{10260}\right).
+\]
+They leave $[-1,1]^2$, as the moment obstruction requires. The original
+five-dimensional stationary reflected cylinder pairing is nondegenerate
+on $V$. Conditioning at its midpoint factors this pairing through any
+finite hidden realization, so every such realization has at least five
+states. The constructed realization is minimal.
+
+\subsection{A relative open family with one fixed compression map}
+Set $K=\one\one^T-6I_6$ and $Q_*=Q_0+K$. The following radius has
+inverse-time units in the same time unit as \eqref{rank32:eq:Q0}.
+
+\begin{theorem}\label{rank32:thm:open-family}
+Every real symmetric matrix $Q$ satisfying
+\[
+ Q\one=0,\qquad Qz\in\spanof(z),\qquad \|Q-Q_*\|_2<1/4
+\]
+is an irreducible positive DB generator with uniform stationary mass,
+complete chronological rank five and label dimensions $(3,2)$.
+The same fixed map $T=D^{-1}O^T$ yields an exact irreducible five-state
+DB realization with three $A$ states, two $B$ states and the original clock.
+\end{theorem}
+\begin{proof}
+Write $E=Q-Q_*$. Each off-diagonal of $Q_*$ is at least one, and
+$|E_{ij}|\le\|E\|_2<1/4$. Thus $Q$ has positive off-diagonals;
+symmetry and zero row sums prove the original generator assertions.
+Since $z$ is an eigenvector, $W=z^\perp$ is reducing and
+$QP=PB$, where $B=P^TQP$ and $Bv=0$. Also
+\[
+ P^TKP=vv^T-6I_5.
+\]
+For $H=O^TBO$ the centre is
+\[
+ H_*=H_0+hh^T-6I_5,
+\]
+whose off-diagonals exceed
+$(\min_i h_i)^2=(119/145)^2>1/4$. Orthogonal compression gives
+$\|H-H_*\|_2\le\|E\|_2<1/4$, so all off-diagonals of $H$ are
+positive and $Hh=0$. Define $Q'=D^{-1}HD$ and
+$\pi'_i=h_i^2/6$. The identities \eqref{rank32:eq:transport}, with $B,Q'$
+in place of $B_0,Q'_0$, prove full-law transport.
+
+To check complete cyclic rank, let $C=Q_{A,B}$. At the centre its
+column sums are 12 and 8. Their perturbation vector is
+$E_{A,B}^T\one_A$, of norm below $2\|E\|_2<1/2$.
+Their difference therefore changes by less than $\sqrt2/2<4$.
+The $B$ part of $Q\one_B$ is nonconstant, so both $B$ coordinates
+are cyclic. In the orthonormal $A$ basis $P_A$, the central cross block is
+\[
+ P_A^TC_* =\begin{pmatrix}6&4\\4&0\\0&2\end{pmatrix}.
+\]
+Its bottom two rows are $\diag(4,2)$. Their perturbation has operator
+norm below $1/4$, so their least singular value is at least $2-1/4>0$.
+Applying $Q$ to the two cyclic $B$ coordinates and masking $A$ gives
+two independent directions modulo $\one_A$. Hence all of $W$ is cyclic.
+The complete rank is five, and the preceding rank lower bound proves
+minimality of the five-state realization.
+\end{proof}
+
+This neighbourhood is open relative to the stated linear constraints.
+It is not open among all six-state generators: perturbations revealing
+the invisible direction generally increase chronological rank.
+Nor does it cover all original hidden sizes, stationary laws or feature
+geometries in the open universal question.
+
+\subsection{A complete compact test for minimal reversible realization}
+The following criterion ranges over every minimal DB realization, rather
+than a chosen feature hull. It is an exact finite feasibility problem;
+it does not establish that the problem is always feasible.
+
+Choose a stationary-inner-product orthonormal basis of the complete space
+$V$, separated by labels, and write $B$ for the symmetric matrix of $Q$
+and $v$ for the coordinates of $\one$. Normalize $\|v\|=1$.
+Let $E=\diag(I_3,0_2)$ be the $A$ mask. The vector $v$ is cyclic under
+$B,E$: their words applied to $v$ span $\mathbb R^5$.
+
+\begin{theorem}\label{rank32:thm:compact}
+An exact five-state ordinary-DB realization exists if and only if there
+is a block-orthogonal matrix $O\in O(3)\times O(2)$ such that
+\[
+ h=O^Tv\ge0,\qquad H=O^TBO,\qquad H_{ij}\ge0\quad(i\ne j).
+\]
+Every feasible matrix automatically has $h_i>0$ and a connected
+positive-off-diagonal graph. It yields the irreducible generator
+$D^{-1}HD$ and stationary masses $h_i^2$, where $D=\diag(h)$.
+Thus feasibility is a closed polynomial test on a compact set; a separate
+strict-positivity condition or prescribed stationary law is unnecessary.
+\end{theorem}
+\begin{proof}
+Suppose first that such $O$ exists. Since $Bv=0$, $Hh=0$.
+If $h_i=0$, then $0=(Hh)_i=\sum_{j\ne i}H_{ij}h_j$ forces every edge
+from $i$ to the positive support of $h$ to vanish. The zero support is
+therefore invariant under $H$ and the diagonal mask $E$ and orthogonal
+to all words applied to $h$. Cyclicity rules out any zero support.
+If the graph had multiple components, each component restriction of $h$
+would be a distinct nonzero kernel vector of $H$. But $B$ has a simple
+zero eigenvalue: it is a restriction of an irreducible reversible
+generator containing its constant vector. Hence the graph is connected.
+The stated generator, masks, constant and stationary pairing transport
+exactly as in \eqref{rank32:eq:transport}, now with unit normalization.
+
+Conversely, consider any five-state DB realization of the same law.
+For a future observed cylinder $F$, write its conditional probability
+as a function $g_F$ of the current hidden state, including the current
+label where specified. Ordinary reversibility identifies
+$\langle g_F,g_G\rangle_\pi$ with the probability of the corresponding
+time-reflected past cylinder and future cylinder joined at the present.
+Thus equality of stationary observed laws makes the map sending every
+original $g_F$ to its new counterpart a well-defined isometry on their
+linear span. That span is $V$: finite-dimensional invariance under
+semigroups implies invariance under their derivatives $Q$, and conversely
+the semigroups are functions of $Q$. The masks are included in the words.
+Nondegeneracy makes the isometry injective; dimension five makes it onto
+the entire new five-state function space. Cylinder extension intertwines
+the masks and semigroups, hence their generators and constants.
+
+Pass to weighted physical coordinates in the new realization. Its
+generator becomes a symmetric Metzler matrix, its constant becomes
+$\sqrt{\pi'}>0$, and the preceding isometry is orthogonal. It respects
+the label subspaces, which consequently have dimensions three and two.
+Its matrix is a block $O$ of the stated kind, proving necessity.
+\end{proof}
+
+There is also an exact strict-margin form of the counterexample task.
+For each block-orthogonal $O$ define
+\[
+ \Phi(O)=\sum_i[\min(0,(O^Tv)_i)]^2
+       +\sum_{i<j}[\min(0,(O^TBO)_{ij})]^2.
+\]
+The compact domain guarantees an attained minimum. The target law has no
+five-state DB realization exactly when $\min_O\Phi(O)>0$. Rates in this
+formula are numerical entries in the fixed declared physical time unit;
+the two types of terms are only a feasibility penalty, not a physical cost.
+An optimizer failing to find zero is not a positive-margin certificate.
+Conversely a rigorous global lower bound would exclude all candidate
+minimal DB realizations, not merely a chosen hull or rotation.
+
+For any positive minimum, sufficiently small perturbations of $B,v$
+retain infeasibility by uniform continuity on the compact orthogonal
+domain, provided they remain valid cyclic reversible inputs with the
+same profile. No such positive-margin example is constructed here.
+The rational rotation already exhibited supplies a feasible point for the six-state fixture and its relative family. The universal question
+is still open.
+
+
+\subsection{Eliminating the two-dimensional rotation exactly}
+The complete criterion can be tested with one fewer rotation parameter.
+This is an analytic elimination, not a global infeasibility certificate.
+Fix $O_A\in O(3)$ and write
+\[
+ A=O_A^TB_{AA}O_A,\quad C=O_A^TB_{AB},\quad S=B_{BB},\quad
+ h_A=O_A^Tv_A.
+\]
+Any feasible choice must have $h_A>0$ and $A_{ij}\ge0$ off diagonal.
+Both are independent of $O_B$. Since a reflection of two coordinate
+axes differs from a rotation by a column permutation, and that
+permutation preserves all feasibility inequalities, it suffices to take
+\[
+ O_B(\theta)=\begin{pmatrix}\cos\theta&-\sin\theta\\
+                 \sin\theta&\cos\theta\end{pmatrix}.
+\]
+The vector $v_B$ is nonzero. Give it angle $\alpha$, with a fixed choice
+of angular lift. A nonzero row $c_j$ of $C$ in a feasible representation
+must have $c_j\cdot v_B>0$, because its rotated coordinates are
+nonnegative and its dot product with $O_B^Tv_B>0$ is then positive.
+If this fails, the fixed $O_A$ is infeasible. Otherwise give that row its
+unique lifted angle $\phi_j\in(\alpha-\pi/2,\alpha+\pi/2)$.
+Zero rows impose no angular condition.
+
+The ground and cross-block inequalities are now exactly
+\begin{equation}\label{rank32:eq:r10-angle}
+ \theta\in I:=(\alpha-\pi/2,\alpha)
+          \cap\bigcap_{j:c_j\ne0}[\phi_j-\pi/2,\phi_j].
+\end{equation}
+Indeed, multiplication of a row by $O_B(\theta)$ subtracts $\theta$
+from its angle; both its coordinates are nonnegative precisely when
+the resulting angle lies in $[0,\pi/2]$. The strict ground interval
+ensures both stationary coordinates are positive. These lifts lose no
+feasible rotation modulo $2\pi$.
+
+There is only one remaining $B$-off-diagonal constraint:
+\begin{equation}\label{rank32:eq:r10-harmonic}
+ (O_B^TSO_B)_{12}
+ =S_{12}\cos(2\theta)+\tfrac12(S_{22}-S_{11})\sin(2\theta)\ge0.
+\end{equation}
+For the fixed $O_A$ the complete criterion is therefore equivalent to
+the stated $A$ conditions, the positive row dot products, and existence
+of a point of $I$ satisfying \eqref{rank32:eq:r10-harmonic}. The allowed set
+of the last harmonic is a union of explicit closed half-period arcs
+(or the whole circle if both coefficients vanish). Intersecting those
+arcs with $I$ is a finite exact angular test. Open ground endpoints must
+be retained: a zero attained only at an excluded endpoint is insufficient.
+Algebraic sign or interval certification is needed for exact numerical
+inputs; floating-point angle comparisons are not certificates.
+
+This reduces the unresolved search to the three-dimensional $O_A$
+choice, with the entire $O_B$ choice eliminated rather than sampled.
+It excludes a chosen $O_A$ when its interval test fails, but does not
+exclude all $O_A$, construct a valid globally infeasible input, or prove
+universal feasibility. Both constructive and obstruction routes remain.
+
+\paragraph{A rational quadratic version.}
+Angles are unnecessary for exact computation. Write $v_B=(v_1,v_2)^T$,
+$\ell^2=v_1^2+v_2^2>0$, and
+$R_\alpha=\ell^{-1}\left(\begin{smallmatrix}v_1&-v_2\\v_2&v_1\end{smallmatrix}\right)$.
+Put $S'=R_\alpha^TSR_\alpha$. Its entries require only division by
+$\ell^2$, with no square-root coefficient. For each nonzero row $c_j$
+put $x_j=c_j\cdot v_B$, $y_j=v_1c_{j2}-v_2c_{j1}$; first require $x_j>0$.
+With $t=\tan(\theta-\alpha)$ the complete remaining test is exactly
+\[
+ t<0,\qquad x_j+y_jt\ge0,\qquad y_j-x_jt\ge0\quad\hbox{for every row},
+\]
+\[
+ S'_{12}(1-t^2)+(S'_{22}-S'_{11})t\ge0.
+\]
+The first inequalities cut out an interval, and the last is a quadratic
+inequality. They follow by writing the relative rotation as
+$(1+t^2)^{-1/2}\left(\begin{smallmatrix}1&-t\\t&1\end{smallmatrix}\right)$;
+the omitted denominators are positive. Conversely every such $t$ defines
+a rotation with strictly positive ground coordinates and all required
+rates nonnegative. Zero rows contribute only tautological inequalities.
+For rational $B,v,O_A$ this is an exact univariate problem with rational
+coefficients, including strict-endpoint handling. It replaces the entire
+two-dimensional label-basis choice by linear inequalities and one
+quadratic, while leaving the global $O_A$ question unresolved.
+
+
+\end{document}
